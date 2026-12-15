@@ -2175,14 +2175,14 @@
  ],
  "changelog": [
   {
-   "versi": "0.1.1",
-   "tanggal": "2026-12-15",
-   "isi": "Dipindahkan ke repositori panduan-ibadah (folder peta-haji/); petunjuk memperbarui disesuaikan. Data tidak berubah."
-  },
-  {
    "versi": "0.1.0",
    "tanggal": "2026-12-15",
    "isi": "Versi pertama: peta Makkah (177 hotel, 10 sektor), Armuzna 8–14 Dzulhijjah dan detail Mina, Madinah, serta Bus Shalawat (21 rute) dari data musim 2026."
+  },
+  {
+   "versi": "0.1.1",
+   "tanggal": "2026-12-15",
+   "isi": "Dipindahkan ke repositori panduan-ibadah (folder peta-haji/); petunjuk memperbarui disesuaikan. Data tidak berubah."
   },
   {
    "versi": "0.2.0",

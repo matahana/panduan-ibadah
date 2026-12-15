@@ -24,7 +24,7 @@
    "deskripsi": "Data utama: sektor, terminal, rute bus, Armuzna (titik, ruas, hari), Madinah, rencana 2027, pembaruan lapangan, perlu dicek, sumber, changelog",
    "peran": "sumber utama",
    "ukuran_byte": 36604,
-   "sha256": "6066894f3a17d0d18ffc5882cf730c510d731b9dd9bca8db123f9f08659de9e6",
+   "sha256": "6253923d3b501d4ded68e27f0ca31e51430c230f407835ac5512111d44c26711",
    "url_pages": "https://matahana.github.io/panduan-ibadah/peta-haji/peta-haji.json",
    "url_raw": "https://raw.githubusercontent.com/matahana/panduan-ibadah/main/peta-haji/peta-haji.json"
   },
