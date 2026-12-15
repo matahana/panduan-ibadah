@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peta Haji Indonesia</title>
+<meta name="claude:search" content="Peta interaktif penempatan jemaah haji Indonesia: hotel dan 10 sektor di Makkah, alur Armuzna (Arafah, Muzdalifah, Mina) 8–14 Dzulhijjah, area Markaziyah di Madinah, dan 21 rute bus shalawat. Pengguna memilih sektor, hari, terminal, atau rute untuk melihat jarak, layanan kesehatan terdekat, dan keterangan. Tampilan kartu krem terang dengan peta vektor yang bisa digeser dan diperbesar, mirip peta panduan manasik.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F3E7;--card:#FDFBF2;--map:#EFEBD9;--ink:#101008;--mut:#6d6a58;--line:#101008;--soft:#ddd8c4;--grid:#cfc9b2;--or:#D86028;--gr:#1F6B3A;--rd:#C8283A;--yl:#FFD23F;--bl:#2C6FB7;--pu:#7A4FB5;--gl:#E4F1E7;--on:#fff;--sh:#101008}
+@media (prefers-color-scheme:dark){:root{--bg:#14130e;--card:#1f1e17;--map:#1a1913;--ink:#f2efdf;--mut:#a9a58e;--line:#5c5944;--soft:#34321f;--grid:#3f3d2c;--or:#F08A55;--gr:#5CBB7D;--rd:#F27A88;--bl:#72A9F0;--pu:#AE8FE6;--gl:#1d3324;--on:#101008;--sh:#000}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{margin:0;line-height:1.25}
+button{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 30px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--sh);padding:14px 16px;margin:14px 0}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:0 8px;border-radius:99px;border:1.5px solid currentColor;vertical-align:middle;white-space:nowrap;line-height:18px}
+.p-data{color:var(--gr)}.p-perkiraan{color:var(--or)}.p-skematik{color:var(--bl)}.p-belum_final{color:var(--rd)}
+.mut{color:var(--mut)}.small{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:18px 0 4px}
+.top h1{font-size:24px;font-weight:700}
+.top .sub{color:var(--mut);font-size:13px;margin-top:2px}
+.warn{background:var(--yl);color:#101008;border:3px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12.5px;margin:10px 0 0;line-height:1.45}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:2.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+</style>
+<div class="wrap">
+<header class="top">
+  <h1>Peta Haji Indonesia</h1>
+  <div class="sub" id="sub">Memuat data…</div>
+  <div class="warn" id="warn">Peta untuk edukasi dan persiapan. Jarak adalah perkiraan; penempatan musim 2027 belum diumumkan.</div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Pilih peta">
+  <button class="tab" role="tab" data-tab="makkah">Makkah</button>
+  <button class="tab" role="tab" data-tab="armuzna">Armuzna</button>
+  <button class="tab" role="tab" data-tab="madinah">Madinah</button>
+  <button class="tab" role="tab" data-tab="bus">Bus Shalawat</button>
+  <button class="tab" role="tab" data-tab="data">Data</button>
+</nav>
+
+<style>
+.panel{display:none}.panel.on{display:block}
+.ph{margin:4px 2px 10px}.ph h2{font-size:20px}.ph p{margin:2px 0 0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:4px 11px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.mapbox,.figure{position:relative;background:var(--map);border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--sh);overflow:hidden}
+.figure.in{box-shadow:none;border-width:2px;margin-top:10px}
+.mapbox svg,.figure svg{display:block;width:100%;height:auto}
+.mapbox svg{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom button{width:34px;height:34px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.hint{position:absolute;left:10px;bottom:5px;font-size:11px;color:var(--mut);pointer-events:none}
+.lbl{font:700 12px Poppins,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--map);stroke-width:3.5px;stroke-linejoin:round}
+.lbl.s{font-weight:500;font-size:10px;fill:var(--mut)}
+.tl{font:700 13px Poppins,system-ui,sans-serif;fill:var(--ink)}.tl.s{font-weight:500;font-size:11px;fill:var(--mut)}
+.pk{stroke:var(--ink);stroke-width:1.6px;vector-effect:non-scaling-stroke}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin:12px 2px 0;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.card h3{font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.card h4{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:16px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px 14px;margin:10px 0 4px}
+.stat b{display:block;font-size:19px;line-height:1.2}.stat span{font-size:12px;color:var(--mut);display:block;line-height:1.35}
+.kv{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--soft)}.kv .k{flex:0 0 40%;color:var(--mut);font-size:13px}.kv .v{flex:1;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.wrow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border:0;border-top:1px solid var(--soft);width:100%;text-align:left;background:none}
+button.wrow{cursor:pointer}
+.wrow .dot{margin-top:6px}
+.list{margin:8px 0 0;padding-left:20px}.list li{margin:5px 0}
+.t-mut{color:var(--mut)}.t-or{color:var(--or);font-weight:600}.t-gr{color:var(--gr);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:2px solid var(--line);background:var(--yl);color:#101008;border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.day{display:flex;gap:14px;align-items:center}
+.dbox{background:var(--or);color:var(--on);border-radius:12px;padding:6px 10px;text-align:center;min-width:78px}
+.dbox b{display:block;font-size:21px;line-height:1.15}.dbox span{font-size:9px;letter-spacing:.08em;font-weight:700}
+.danger{border-color:var(--rd)}.danger h3{color:var(--rd)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tag{background:var(--rd);color:var(--on);border-radius:8px;padding:3px 10px;font-weight:700;font-size:13px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px}
+.upd{border-top:1px solid var(--soft);padding:8px 0}
+.flow{stroke-dasharray:10 7;animation:flow 1.1s linear infinite}.flow.rev{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-34}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.err{border-color:var(--rd)}
+footer{max-width:760px;margin:0 auto;padding:4px 16px 30px;font-size:12px;color:var(--mut)}
+</style>
+<main>
+  <div class="card err" id="err" hidden></div>
+
+  <section class="panel" id="p-makkah" role="tabpanel">
+    <div class="ph"><h2>Makkah</h2><p class="small mut">Hotel dan sektor jemaah haji Indonesia</p></div>
+    <div class="chips" id="mk-chips"></div>
+    <div class="mapbox" id="mk-box"><div class="zoom" id="mk-zoom"></div><div class="hint">Geser · cubit atau + untuk perbesar · ketuk titik hotel</div></div>
+    <div class="legend" id="mk-leg"></div>
+    <div class="card" id="mk-card"></div>
+  </section>
+
+  <section class="panel" id="p-armuzna" role="tabpanel">
+    <div class="ph"><h2>Armuzna</h2><p class="small mut">Arafah, Muzdalifah, Mina · 8–14 Dzulhijjah</p></div>
+    <div class="chips" id="am-chips"></div>
+    <div class="figure" id="am-fig"></div>
+    <p class="small mut" id="am-note"></p>
+    <div class="card" id="am-card"></div>
+    <div class="card"><h3>Detail Mina <span id="mn-pill"></span></h3><div class="figure in" id="mn-fig"></div><div id="mn-info"></div></div>
+    <div class="card danger" id="am-bahaya"></div>
+    <p class="small mut" id="am-src"></p>
+  </section>
+
+  <section class="panel" id="p-madinah" role="tabpanel">
+    <div class="ph"><h2>Madinah</h2><p class="small mut">Markaziyah, ring utama sekitar Masjid Nabawi</p></div>
+    <div class="figure" id="md-fig"></div>
+    <div class="card" id="md-card"></div>
+  </section>
+
+  <section class="panel" id="p-bus" role="tabpanel">
+    <div class="ph"><h2>Bus Shalawat</h2><p class="small mut">Rute hotel ke terminal di sekitar Masjidil Haram, musim 2026</p></div>
+    <div class="chips" id="bs-ter"></div>
+    <div class="chips" id="bs-rute"></div>
+    <div class="mapbox" id="bs-box"><div class="zoom" id="bs-zoom"></div><div class="hint" style="top:6px;bottom:auto">Garis lurus = skema, bukan jalur resmi</div></div>
+    <div class="legend" id="bs-leg"></div>
+    <div class="card" id="bs-card"></div>
+    <div id="bs-more"></div>
+  </section>
+
+  <section class="panel" id="p-data" role="tabpanel"><div id="dt"></div></section>
+</main>
+</div>
+<footer id="foot">Edukasi umum, bukan pengganti informasi resmi PPIH/Kemenhaj dan arahan petugas.</footer>
+
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const S=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const H=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a){const v=a[x];if(v==null||v===false)continue;if(x==='class')e.className=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v===true?'':v)}for(const c of k.flat(3)){if(c==null||c===false)continue;e.append(c.nodeType?c:String(c))}return e};
+const fill=(el,...k)=>el.replaceChildren(...k.flat(3).filter(c=>c!=null&&c!==false));
+const nf=(n,d=2)=>Number(n).toLocaleString('id-ID',{maximumFractionDigits:d});
+const km=n=>nf(n)+' km';
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const tc=s=>s.toLowerCase().replace(/(^|[\s(\-/])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ST={data:'DATA',perkiraan:'PERKIRAAN',skematik:'SKEMATIK',belum_final:'BELUM FINAL'};
+const pill=s=>H('span',{class:'pill p-'+s},ST[s]||s);
+const tgl=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})};
+const stat=(v,l)=>H('div',{class:'stat'},H('b',{},v),H('span',{},l));
+const row=(k,v)=>H('div',{class:'kv'},H('span',{class:'k'},k),H('span',{class:'v'},v));
+const chip=(lab,on,colr,fn)=>H('button',{class:'chip','aria-pressed':String(on),onclick:fn},colr?H('i',{class:'dot',style:`background:var(--${colr})`}):null,lab);
+const card=(title,...k)=>H('section',{class:'card'},H('h3',{},title),...k);
+const ranges=rs=>rs.map(([a,b])=>a===b?String(a):`${a}–${b}`).join(', ');
+function dist(a,b){const R=6371000,r=Math.PI/180,p1=a.lat*r,p2=b.lat*r,dp=p2-p1,dl=(b.lon-a.lon)*r;const x=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function expand(rs){const o=[];for(const [a,b] of rs)for(let c=a;c<=b;c++)o.push(c);return o}
+function parseCSV(t){const L=t.trim().split(/\r?\n/),k=L[0].split(',');return L.slice(1).map(l=>{const v=l.split(','),o={};k.forEach((x,i)=>o[x]=(v[i]||'').trim());const code=+o.code;return{code,name:o.name.replace(/\s+/g,' '),lat:+o.lat,lon:+o.lon,km:+o.km,cap:+o.cap,wil:o.wil,poskes:o.poskes==='ya',sek:code>=1000?10:Math.floor(code/100),rute:[]}})}
+
+let D,HOT=[];const BY={},SEK={},WIL={},TER={};let RUTE=[];const VIEWS={};let MK=null,BS=null;
+
+/* ---------- proyeksi peta Makkah: 100 unit = 1 km ---------- */
+const KX=111.32*Math.cos(21.414*Math.PI/180),KY=110.57;let G=null;
+function geoInit(){const pts=[...HOT,...D.terminal,D.titik.kabah],pad=.35;let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const p of pts){a=Math.min(a,p.lon);b=Math.max(b,p.lon);c=Math.min(c,p.lat);e=Math.max(e,p.lat)}G={lon0:a-pad/KX,lat1:e+pad/KY,W:Math.round((b-a)*KX*100+pad*200),H:Math.round((e-c)*KY*100+pad*200)}}
+const P=(lat,lon)=>[(lon-G.lon0)*KX*100,(G.lat1-lat)*KY*100];
+
+class MapView{
+  constructor(box){
+    this.box=box;this.W=G.W;this.H=G.H;
+    const svg=this.svg=S('svg',{viewBox:`0 0 ${G.W} ${G.H}`,role:'img'});svg.style.aspectRatio=`${G.W} / ${G.H}`;box.prepend(svg);
+    this.vb={x:0,y:0,w:G.W,h:G.H};this.fixed=[];this.dots=[];this.zl=[];this.ptr=new Map();this.raf=0;this.moved=0;this.ontap=null;this.onchange=null;
+    svg.addEventListener('pointerdown',e=>{this.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(this.ptr.size===1)this.moved=0;cancelAnimationFrame(this.raf)});
+    svg.addEventListener('pointermove',e=>{const p=this.ptr.get(e.pointerId);if(!p)return;
+      if(this.ptr.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;this.moved+=Math.abs(dx)+Math.abs(dy);if(this.moved>6){try{svg.setPointerCapture(e.pointerId)}catch(_){}const u=this.u();this.set({x:this.vb.x-dx*u,y:this.vb.y-dy*u,w:this.vb.w})}}
+      else if(this.ptr.size===2){const [a,b]=[...this.ptr.values()];const d0=Math.hypot(a.x-b.x,a.y-b.y);p.x=e.clientX;p.y=e.clientY;const [c,d]=[...this.ptr.values()];const d1=Math.hypot(c.x-d.x,c.y-d.y);this.moved=99;if(d0>0&&d1>0){const r=svg.getBoundingClientRect();this.zoomAt(d0/d1,(c.x+d.x)/2-r.left,(c.y+d.y)/2-r.top)}return}
+      p.x=e.clientX;p.y=e.clientY});
+    const up=e=>{const had=this.ptr.delete(e.pointerId);if(had&&e.type==='pointerup'&&this.ptr.size===0&&this.moved<=6&&this.ontap){const t=document.elementFromPoint(e.clientX,e.clientY);this.ontap(t&&t.closest?t.closest('[data-k]'):null)}};
+    svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+    svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();this.zoomAt(Math.exp(e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+    addEventListener('resize',()=>this.refresh());
+  }
+  u(){return this.vb.w/Math.max(1,this.svg.clientWidth)}
+  z(){return this.W/this.vb.w}
+  clamp(v){const w=Math.min(this.W,Math.max(this.W/30,v.w)),h=w*this.H/this.W;return{x:Math.min(this.W-w,Math.max(0,v.x)),y:Math.min(this.H-h,Math.max(0,v.y)),w,h}}
+  set(v){this.vb=this.clamp(v);const b=this.vb;this.svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.w} ${b.h}`);this.paint()}
+  paint(){const u=this.u(),z=this.z(),r=Math.min(7.5,2.6+z*.5)*u;for(const c of this.dots)c.setAttribute('r',r*(c._k||1));for(const f of this.fixed)f.g.setAttribute('transform',`translate(${f.x} ${f.y}) scale(${u})`);for(const l of this.zl)l.g.style.display=(z>=l.min&&z<l.max)?'':'none';if(this.onchange)this.onchange(z)}
+  zoomAt(f,px,py){const u=this.u(),b=this.vb,ux=b.x+px*u,uy=b.y+py*u;const w=Math.min(this.W,Math.max(this.W/30,b.w*f)),k=w/b.w;this.set({x:ux-(ux-b.x)*k,y:uy-(uy-b.y)*k,w})}
+  zoomBtn(f){const r=this.svg.getBoundingClientRect();this.zoomAt(f,r.width/2,r.height/2)}
+  anim(to){cancelAnimationFrame(this.raf);to=this.clamp(to);if(RM||!this.svg.clientWidth){this.set(to);return}const fr={...this.vb},t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/450),e=1-Math.pow(1-p,3);this.set({x:fr.x+(to.x-fr.x)*e,y:fr.y+(to.y-fr.y)*e,w:fr.w+(to.w-fr.w)*e});if(p<1)this.raf=requestAnimationFrame(st)};this.raf=requestAnimationFrame(st)}
+  fit(pts,minW=160,pad=.28){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const [x,y] of pts){a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}let w=Math.max(b-a,(d-c)*this.W/this.H)*(1+2*pad);w=Math.max(minW,w);const h=w*this.H/this.W;this.anim({x:(a+b)/2-w/2,y:(c+d)/2-h/2,w})}
+  home(){this.anim({x:0,y:0,w:this.W})}
+  refresh(){this.set(this.vb)}
+  fix(x,y,g){const r={x,y,g};this.fixed.push(r);return r}
+}
+function zoomUI(el,v,onHome){fill(el,H('button',{'aria-label':'Perbesar',onclick:()=>v.zoomBtn(1/1.7)},'+'),H('button',{'aria-label':'Perkecil',onclick:()=>v.zoomBtn(1.7)},'−'),H('button',{'aria-label':'Tampilkan semua',title:'Tampilkan semua',onclick:onHome,style:'font-size:12px'},'ALL'))}
+function geoBase(v){
+  const g=S('g',{},v.svg);S('rect',{x:0,y:0,width:G.W,height:G.H,fill:'var(--map)'},g);
+  const [kx,ky]=P(D.titik.kabah.lat,D.titik.kabah.lon);
+  for(let r=1;r<=7;r++){S('circle',{cx:kx,cy:ky,r:r*100,fill:'none',stroke:'var(--grid)','stroke-width':1.2,'vector-effect':'non-scaling-stroke'},g);const a=108*Math.PI/180,x=kx+Math.sin(a)*r*100,y=ky-Math.cos(a)*r*100;if(x<G.W-24&&y<G.H-8){const f=v.fix(x,y,S('g',{},g));S('text',{class:'lbl s',x:0,y:3,'text-anchor':'middle'},f.g).textContent=r+' km'}}
+  return g;
+}
+function kabahMark(v,parent,label){const [x,y]=P(D.titik.kabah.lat,D.titik.kabah.lon);const f=v.fix(x,y,S('g',{},parent));S('rect',{x:-6,y:-6,width:12,height:12,rx:1.5,fill:'#101008',stroke:'var(--map)','stroke-width':1.5},f.g);S('rect',{x:-6,y:-3,width:12,height:2.4,fill:'#FFD23F'},f.g);S('text',{class:'lbl',x:0,y:-11,'text-anchor':'middle'},f.g).textContent=label;return f}
+
+/* ---------- tab ---------- */
+const TABS=['makkah','armuzna','madinah','bus','data'];
+function show(){const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'makkah';for(const b of document.querySelectorAll('.tab'))b.setAttribute('aria-selected',String(b.dataset.tab===t));for(const x of TABS)$('p-'+x).classList.toggle('on',x===t);for(const v of VIEWS[t]||[])v.refresh()}
+function go(t){if(location.hash!=='#'+t){try{location.hash=t}catch(_){}}show()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+
+/* ---------- MAKKAH ---------- */
+function buildMakkah(){
+  const v=new MapView($('mk-box'));VIEWS.makkah=[v];geoBase(v);
+  const col=h=>`var(--${(WIL[h.wil]||{warna:'mut'}).warna})`;
+  const dl=S('g',{},v.svg),hl=S('g',{},v.svg),lab=S('g',{},v.svg),dots={};
+  for(const h of HOT){const big=h.code===1001?2.1:1;const c=S('circle',{cx:h.x,cy:h.y,r:3,fill:col(h),class:h.poskes?'pk':''},dl);c._k=big;v.dots.push(c);dots[h.code]=c;const t=S('circle',{cx:h.x,cy:h.y,r:8,fill:'transparent','data-k':'h'+h.code},hl);t._k=big*2.4;v.dots.push(t)}
+  const WOFF={SYISYAH:[14,30,'middle'],RAUDHAH:[-8,-16,'end'],JARWAL:[-6,-16,'start'],MISFALAH:[0,28,'middle'],AZIZIAH:[-14,-12,'end']};
+  for(const w of D.wilayah){const hs=HOT.filter(h=>h.wil===w.id);if(!hs.length)continue;const f=v.fix(avg(hs.map(h=>h.x)),avg(hs.map(h=>h.y)),S('g',{},lab));const [dx,dy,an]=WOFF[w.id]||[0,-14,'middle'];S('text',{class:'lbl',x:dx,y:dy,'text-anchor':an,style:`fill:var(--${w.warna})`},f.g).textContent=w.nama;v.zl.push({g:f.g,min:0,max:2.4})}
+  for(const s of D.sektor){const hs=HOT.filter(h=>h.sek===s.id);s.cx=avg(hs.map(h=>h.x));s.top=Math.min(...hs.map(h=>h.y));const f=v.fix(s.cx,s.top,S('g',{'data-k':'s'+s.id,style:'cursor:pointer'},lab));S('rect',{x:-15,y:-28,width:30,height:18,rx:9,fill:'var(--card)',stroke:'var(--line)','stroke-width':1.5},f.g);S('text',{class:'tl',x:0,y:-15,'text-anchor':'middle',style:'font-size:11px'},f.g).textContent='S'+s.id;v.zl.push({g:f.g,min:2.4,max:1e9})}
+  kabahMark(v,lab,'Masjidil Haram');
+  const ring=v.fix(0,0,S('g',{style:'display:none'},lab));S('circle',{r:11,fill:'none',stroke:'var(--ink)','stroke-width':2.5},ring.g);
+  const st={s:null,h:null};
+  const sekColor=id=>{const c={};for(const h of HOT)if(h.sek===id)c[h.wil]=(c[h.wil]||0)+1;return WIL[Object.keys(c).sort((a,b)=>c[b]-c[a])[0]].warna};
+  function draw(){
+    fill($('mk-chips'),chip('Semua',st.s==null,null,()=>pickS(null)),D.sektor.map(s=>chip('Sektor '+s.id,st.s===s.id,sekColor(s.id),()=>pickS(s.id))));
+    for(const h of HOT)dots[h.code].style.opacity=(st.s==null||h.sek===st.s)?1:.16;
+    if(st.h){const h=BY[st.h];ring.x=h.x;ring.y=h.y;ring.g.style.display=''}else ring.g.style.display='none';
+    v.paint();
+    fill($('mk-card'),st.h?hotelCard(BY[st.h]):st.s?sekCard(SEK[st.s]):overview());
+  }
+  function pickS(id){st.s=id;st.h=null;draw();if(id==null)v.home();else v.fit(HOT.filter(h=>h.sek===id).map(h=>[h.x,h.y]),170)}
+  function pickH(code){const h=BY[code];st.h=code;if(st.s!=null&&st.s!==h.sek)st.s=h.sek;draw()}
+  v.ontap=el=>{if(!el){if(st.h){st.h=null;draw()}return}const k=el.dataset.k;if(k[0]==='h')pickH(+k.slice(1));else if(k[0]==='s')pickS(+k.slice(1))};
+  zoomUI($('mk-zoom'),v,()=>pickS(null));
+  fill($('mk-leg'),D.wilayah.map(w=>H('span',{},H('i',{class:'dot',style:`background:var(--${w.warna})`}),w.nama)),H('span',{},H('i',{class:'dot',style:'background:var(--mut);box-shadow:0 0 0 1.6px var(--ink)'}),'bergaris = ada pos kesehatan'),H('span',{},H('i',{class:'dot',style:'background:#101008;border-radius:2px'}),'Masjidil Haram'));
+  function overview(){
+    const rows=D.wilayah.map(w=>{const hs=HOT.filter(h=>h.wil===w.id);if(!hs.length)return null;const sk=[...new Set(hs.map(h=>h.sek))].sort((a,b)=>a-b),k=hs.map(h=>h.km),lo=Math.min(...k),hi=Math.max(...k);return H('div',{class:'wrow'},H('i',{class:'dot',style:`background:var(--${w.warna})`}),H('div',{},H('b',{},w.nama),H('div',{class:'small mut'},`Sektor ${sk.join(', ')} · ${hs.length} hotel · ${lo===hi?km(lo):nf(lo)+'–'+km(hi)} ke Ka'bah`)))});
+    return [H('h3',{},'Ringkasan musim 2026',pill(D.makkah.status)),H('p',{class:'small'},D.makkah.ringkas),rows,H('p',{class:'small mut'},D.makkah.catatan_koordinat),H('p',{class:'small mut'},'Pilih sektor di atas, atau perbesar peta lalu ketuk titik hotel.')];
+  }
+  function sekCard(s){const k=s.kabah_km,ter=TER[s.terminal];return [
+    H('h3',{},`Sektor ${s.id} · ${s.wilayah}`,pill('data')),
+    H('div',{class:'stats'},stat(String(s.hotel),s.catatan_hotel||'hotel'),stat(nf(s.kapasitas,0),'kapasitas jemaah'),stat(km(k.rata),k.min===k.maks?"ke Ka'bah, garis lurus":`ke Ka'bah (${nf(k.min)}–${nf(k.maks)})`),stat('±'+km(s.jalan_kaki_kabah_km),"jalan kaki ke Ka'bah")),
+    s.kabah_catatan&&H('p',{class:'small mut'},s.kabah_catatan),
+    H('h4',{},'Hotel dan bus'),row('Kode hotel',s.kode),row('Kantor sektor',`${s.kantor.kode} ${s.kantor.nama}`),s.kantor_catatan&&H('p',{class:'small mut'},s.kantor_catatan),row('Terminal bus',ter.nama),row('Sektor terdekat',`Sektor ${s.tetangga.sektor} · ${km(s.tetangga.km)}`),
+    H('h4',{},'Layanan kesehatan'),row('Pos kesehatan di hotel',s.poskes.kode.join(', ')),row('Hotel terjauh dari pos',s.poskes.maks_m?`±${s.poskes.maks_m} m`:'pos di kompleks yang sama'),row('RS terdekat',`${s.rs.nama} · ${km(s.rs.km)}`),row('KKHI',km(s.kkhi_km)),
+    H('h4',{},'Ke Armuzna (garis lurus)'),H('div',{class:'stats'},stat(km(s.jamarat_km),'Jamarat'),stat(km(s.mina_km),'Mina'),stat(km(s.muzdalifah_km),'Muzdalifah'),stat(km(s.arafah_km),'Arafah')),
+    row('Embarkasi teramati',s.embarkasi),
+    H('p',{class:'small mut'},'Embarkasi dari laporan kloter di media, bukan SK penempatan. Jarak garis lurus dari titik tengah sektor; jarak jalan lebih jauh.'),
+    H('div',{class:'btns'},H('button',{class:'btn',onclick:()=>BS.go({t:s.terminal})},`Rute bus ke ${ter.nama}`))]}
+  function hotelCard(h){const s=SEK[h.sek],n=h.near,rs=h.rute.map(no=>RUTE.find(r=>r.no===no));return [
+    H('h3',{},`${h.code} · ${tc(h.name)}`),H('p',{class:'small mut',style:'margin:2px 0 0'},`Sektor ${h.sek} · ${WIL[h.wil].nama}${s.kantor.kode===h.code?' · kantor sektor':''}`),
+    H('div',{class:'stats'},stat(km(h.km),"ke Ka'bah, garis lurus"),stat(nf(h.cap,0),'kapasitas jemaah')),
+    row('Pos kesehatan',h.poskes?'Ada di hotel ini':`Terdekat: ${n.h.code} ${tc(n.h.name)}, ±${Math.max(10,Math.round(n.m/10)*10)} m`),
+    row('Bus shalawat',rs.map(r=>`Rute ${r.no}${r.blok?' ('+r.blok+')':''}`).join(', ')+' → Terminal '+TER[rs[0].terminal].nama),
+    H('div',{class:'btns'},H('button',{class:'btn',onclick:()=>pickS(h.sek)},`Lihat sektor ${h.sek}`),H('button',{class:'btn',onclick:()=>BS.go({r:rs[0].no})},`Lihat rute ${rs[0].no}`))]}
+  draw();
+  MK={go:o=>{go('makkah');if(o.h)pickH(o.h);else pickS(o.s??null)}};
+}
+
+/* ---------- BUS SHALAWAT ---------- */
+function buildBus(){
+  const v=new MapView($('bs-box'));VIEWS.bus=[v];geoBase(v);
+  const tcol=id=>`var(--${TER[id].warna})`;
+  for(const t of D.terminal)[t.x,t.y]=P(t.lat,t.lon);
+  for(const r of RUTE){const hs=r.codes.map(c=>BY[c]);r.cx=avg(hs.map(h=>h.x))+(r.no===14?-7:r.no===15?7:0);r.cy=avg(hs.map(h=>h.y))}
+  const ll=S('g',{},v.svg),dl=S('g',{},v.svg),hl=S('g',{},v.svg),lab=S('g',{},v.svg),dots={};
+  for(const r of RUTE){const t=TER[r.terminal];r.el=S('line',{x1:r.cx,y1:r.cy,x2:t.x,y2:t.y,stroke:tcol(r.terminal),'stroke-width':2,'stroke-linecap':'round','vector-effect':'non-scaling-stroke'},ll)}
+  for(const h of HOT){const big=h.code===1001?2.1:1;const c=S('circle',{cx:h.x,cy:h.y,r:3,fill:tcol(RUTE.find(r=>r.no===h.rute[0]).terminal)},dl);c._k=big;v.dots.push(c);dots[h.code]=c;const t=S('circle',{cx:h.x,cy:h.y,r:8,fill:'transparent','data-k':'h'+h.code},hl);t._k=big*2.4;v.dots.push(t)}
+  for(const r of RUTE){r.badge=v.fix(r.cx,r.cy,S('g',{'data-k':'r'+r.no,style:'cursor:pointer;display:none'},lab));S('circle',{r:10,fill:tcol(r.terminal),stroke:'var(--card)','stroke-width':2},r.badge.g);S('text',{class:'tl',x:0,y:4,'text-anchor':'middle',style:'font-size:11px;fill:var(--on)'},r.badge.g).textContent=r.no}
+  kabahMark(v,lab,"Ka'bah");
+  const TOFF={'syib-amir':[13,4,'start'],'jabal-kabah':[0,-15,'middle'],'ajyad':[13,5,'start']};
+  for(const t of D.terminal){const f=v.fix(t.x,t.y,S('g',{'data-k':'t'+t.id,style:'cursor:pointer'},lab));S('rect',{x:-8,y:-8,width:16,height:16,rx:4,fill:tcol(t.id),stroke:'var(--ink)','stroke-width':2},f.g);S('text',{class:'tl',x:0,y:4,'text-anchor':'middle',style:'font-size:10px;fill:var(--on)'},f.g).textContent='T';const [dx,dy,an]=TOFF[t.id];S('text',{class:'lbl',x:dx,y:dy,'text-anchor':an},f.g).textContent=t.nama}
+  const st={t:null,r:null};
+  v.onchange=z=>{for(const r of RUTE)r.badge.g.style.display=(r.no===st.r||(z>=2.4&&(!st.t||r.terminal===st.t))||(st.t&&!st.r&&r.terminal===st.t&&z>=1.3))?'':'none'};
+  const ruteOf=no=>RUTE.find(r=>r.no===no);
+  function draw(){
+    fill($('bs-ter'),chip('Semua terminal',st.t==null,null,()=>pickT(null)),D.terminal.map(t=>chip(t.nama,st.t===t.id,t.warna,()=>pickT(t.id))));
+    fill($('bs-rute'),RUTE.filter(r=>!st.t||r.terminal===st.t).map(r=>chip('Rute '+r.no,st.r===r.no,TER[r.terminal].warna,()=>pickR(r.no))));
+    for(const r of RUTE){const on=st.r?r.no===st.r:(!st.t||r.terminal===st.t);r.el.style.opacity=on?(st.r?1:.7):.1;r.el.setAttribute('stroke-width',r.no===st.r?4:2)}
+    for(const h of HOT){const on=st.r?h.rute.includes(st.r):(!st.t||ruteOf(h.rute[0]).terminal===st.t);dots[h.code].style.opacity=on?1:.15}
+    v.paint();
+    fill($('bs-card'),st.r?ruteCard(ruteOf(st.r)):st.t?terCard(TER[st.t]):overview());
+  }
+  function pickT(id){st.t=id;st.r=null;draw();if(!id)return v.home();const t=TER[id],pts=[[t.x,t.y]];for(const r of RUTE)if(r.terminal===id)for(const c of r.codes)pts.push([BY[c].x,BY[c].y]);v.fit(pts,220,.12)}
+  function pickR(no){const r=ruteOf(no);st.r=no;st.t=r.terminal;draw();const t=TER[r.terminal];v.fit([[t.x,t.y],...r.codes.map(c=>[BY[c].x,BY[c].y])],170,.2)}
+  v.ontap=el=>{if(!el)return;const k=el.dataset.k;if(k[0]==='h')pickR(BY[+k.slice(1)].rute[0]);else if(k[0]==='r')pickR(+k.slice(1));else if(k[0]==='t')pickT(k.slice(1))};
+  zoomUI($('bs-zoom'),v,()=>pickT(null));
+  fill($('bs-leg'),D.terminal.map(t=>H('span',{},H('i',{class:'dot',style:`background:var(--${t.warna});border-radius:3px`}),'Terminal '+t.nama)),H('span',{},'Titik = hotel, warnanya mengikuti terminal'));
+  function overview(){return [H('h3',{},'Bus Shalawat 2026',pill('data')),H('p',{class:'small'},D.bus.ringkas),
+    D.terminal.map(t=>H('button',{class:'wrow',onclick:()=>pickT(t.id)},H('i',{class:'dot',style:`background:var(--${t.warna})`}),H('div',{},H('b',{},'Terminal '+t.nama),H('div',{class:'small mut'},`${t.wilayah} · ${RUTE.filter(r=>r.terminal===t.id).length} rute · ${km(t.kabah_km)} ke Ka'bah`)))),
+    H('p',{class:'small mut'},D.bus.catatan_garis),H('p',{class:'small mut'},'Sumber rute: '+D.bus.sumber_rute)]}
+  function terCard(t){return [H('h3',{},'Terminal '+t.nama,pill(t.status)),H('p',{class:'small mut',style:'margin:2px 0 6px'},t.wilayah),row("Ke Ka'bah",km(t.kabah_km)+', garis lurus'),
+    RUTE.filter(r=>r.terminal===t.id).map(r=>H('button',{class:'wrow',onclick:()=>pickR(r.no)},H('i',{class:'dot',style:`background:var(--${t.warna})`}),H('div',{},H('b',{},'Rute '+r.no+(r.blok?' · '+r.blok:'')),H('div',{class:'small mut'},`Hotel ${ranges(r.hotel)} · jalan ±${nf(r.jalan_km,1)} km`)))),
+    H('p',{class:'small mut'},'Titik terminal adalah perkiraan; gerbang turun bisa berbeda.')]}
+  function ruteCard(r){const t=TER[r.terminal],hs=r.codes.map(c=>BY[c]),sk=[...new Set(hs.map(h=>h.sek))],wl=[...new Set(hs.map(h=>WIL[h.wil].nama))];return [
+    H('h3',{},`Rute ${r.no}`,H('span',{class:'small mut',style:'font-weight:500'},'→ Terminal '+t.nama)),
+    H('div',{class:'stats'},stat(String(hs.length),hs.length===1?'hotel (kompleks)':'hotel'),stat('±'+nf(r.jalan_km,1)+' km','jalan ke terminal (OSRM, ilustratif)')),
+    row('Kode hotel',ranges(r.hotel)+(r.blok?` · ${r.blok}`:'')),row('Kantor sektor',r.kantor?`${r.kantor} ${tc(BY[r.kantor].name)}`:'–'),row('Sektor · wilayah',`${sk.join(', ')} · ${wl.join(', ')}`),
+    H('details',{},H('summary',{},`Daftar ${hs.length} hotel`),H('ul',{class:'list small'},hs.map(h=>H('li',{},`${h.code} ${tc(h.name)}`)))),
+    H('div',{class:'btns'},H('button',{class:'btn',onclick:()=>MK.go({s:sk[0]})},`Lihat sektor ${sk[0]} di peta Makkah`))]}
+  const B=D.bus,J=B.jeda_armuzna;
+  fill($('bs-more'),
+    card(['Jeda bus menjelang Armuzna',pill(J.status)],row('Berhenti',J.berhenti),row('Beroperasi lagi',J.beroperasi_lagi),row('Pembanding',J.pembanding)),
+    card('Fakta operasional 2026',H('ul',{class:'list'},B.fakta.map(f=>H('li',{},f.t,' ',H('span',{class:'small mut'},'('+f.sumber+')'))))),
+    card('Bekal untuk 2027',H('ol',{class:'list'},B.bekal_2027.map(x=>H('li',{},x)))));
+  draw();
+  BS={go:o=>{go('bus');if(o.r)pickR(o.r);else pickT(o.t??null)}};
+}
+
+/* ---------- ARMUZNA ---------- */
+function buildArmuzna(){
+  const A=D.armuzna;
+  const svg=S('svg',{viewBox:'0 0 360 330',role:'img','aria-label':'Peta skematik Makkah, Mina, Muzdalifah, dan Arafah'});$('am-fig').prepend(svg);
+  const X=lon=>34+(lon-39.826)*1800,Y=lat=>62+(21.4225-lat)*3300,T={};
+  for(const t of A.titik)T[t.id]={...t,x:X(t.lon),y:Y(t.lat)};
+  const pd=r=>{const a=T[r.dari],b=T[r.ke];return r.id==='MK-AR'?`M${a.x} ${a.y}Q120 262 ${b.x} ${b.y}`:`M${a.x} ${a.y}L${b.x} ${b.y}`};
+  const base=S('g',{},svg),act=S('g',{},svg),cg=S('g',{},svg),ng=S('g',{},svg);
+  for(const r of A.ruas){S('path',{d:pd(r),fill:'none',stroke:'var(--grid)','stroke-width':4,'stroke-linecap':'round','stroke-dasharray':'2 8'},base);r.el=S('path',{d:pd(r),fill:'none',stroke:'var(--or)','stroke-width':5,'stroke-linecap':'round',class:'flow',style:'display:none'},act)}
+  const CP={'MK-MN':[90,100],'MN-MZ':[214,118],'AR-MZ':[300,214],'MK-AR':[147,217]};
+  for(const r of A.ruas){const [x,y]=CP[r.id]||[180,165];const txt=r.km+(r.catatan?'*':'');const w=txt.length*7.3+16;const g=S('g',{transform:`translate(${x} ${y})`},cg);S('rect',{x:-w/2,y:-11,width:w,height:22,rx:8,fill:'#FFD23F',stroke:'var(--line)','stroke-width':2},g);S('text',{class:'tl',x:0,y:4.5,'text-anchor':'middle',style:'fill:#101008;font-size:12px'},g).textContent=txt;r.chip=g}
+  const LAB={MK:[22,30,'start'],MN:[152,58,'start'],MZ:[234,166,'start'],AR:[330,304,'end']};
+  for(const t of Object.values(T)){const g=S('g',{},ng);t.pulse=S('circle',{cx:t.x,cy:t.y,r:14,fill:'none',stroke:'var(--or)','stroke-width':3,class:'pulse',style:'display:none'},g);t.dot=S('circle',{cx:t.x,cy:t.y,r:9,fill:'var(--card)',stroke:'var(--line)','stroke-width':3},g);const [lx,ly,an]=LAB[t.id]||[t.x+12,t.y,'start'];S('text',{class:'tl',x:lx,y:ly,'text-anchor':an},g).textContent=t.nama.toUpperCase();S('text',{class:'tl s',x:lx,y:ly+14,'text-anchor':an},g).textContent=t.sub}
+  S('text',{class:'tl s',x:352,y:18,'text-anchor':'end'},svg).textContent='Skematik · jarak jalan perkiraan';
+  const weak=A.ruas.find(r=>r.catatan);
+  fill($('am-note'),weak?`* ${weak.catatan}`:'',' Posisi titik ',pill(A.titik_status),'; angka jarak ',pill('perkiraan'),'.');
+  function pick(id){const d=A.hari.find(h=>h.id===id);
+    fill($('am-chips'),A.hari.map(h=>chip(H('span',{},H('b',{},h.tgl),' · ',h.judul),h.id===id,null,()=>pick(h.id))));
+    for(const r of A.ruas){r.el.style.display=d.rute.includes(r.id)?'':'none';r.el.classList.toggle('rev',!!(d.balik&&d.balik.includes(r.id)));r.chip.style.opacity=d.rute.length&&!d.rute.includes(r.id)?.35:1}
+    for(const t of Object.values(T)){const on=d.aktif.includes(t.id);t.dot.setAttribute('fill',on?'var(--or)':'var(--card)');t.pulse.style.display=on?'':'none'}
+    fill($('am-card'),H('div',{class:'day'},H('div',{class:'dbox'},H('b',{},d.tgl),H('span',{},'DZULHIJJAH')),H('div',{},H('h3',{},d.judul),H('div',{class:'mut small'},d.sub))),H('ul',{class:'list'},d.info.map(i=>H('li',{class:i.n?'t-'+i.n:''},i.t))),H('p',{class:'small mut',style:'margin:10px 0 0'},A.catatan_fiqih));
+  }
+  pick(A.hari[0].id);
+  /* detail Mina */
+  const M=A.mina,ms=S('svg',{viewBox:'0 0 360 220',role:'img','aria-label':'Skema tenda Mina, terowongan Muaisim, dan Jamarat'});$('mn-fig').prepend(ms);
+  for(let i=0;i<3;i++)S('rect',{x:18,y:30+i*38,width:84,height:34,rx:4,fill:i===0?'var(--or)':'var(--soft)',stroke:'var(--line)','stroke-width':2.5},ms);
+  S('text',{class:'tl',x:60,y:166,'text-anchor':'middle'},ms).textContent='JAMARAT';S('text',{class:'tl s',x:60,y:180,'text-anchor':'middle'},ms).textContent='bertingkat';
+  S('path',{d:'M300 118 L132 118 L102 98',fill:'none',stroke:'var(--or)','stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round',class:'flow rev'},ms);
+  [160,200,240].forEach((x,i)=>{S('rect',{x:x-17,y:107,width:34,height:22,rx:6,fill:'#101008'},ms);S('text',{class:'tl',x,y:122,'text-anchor':'middle',style:'fill:#fff;font-size:10px'},ms).textContent='T'+(i+1)});
+  S('text',{class:'tl s',x:200,y:146,'text-anchor':'middle'},ms).textContent='terowongan Muaisim';
+  [[22,'ZONA '+M.zona[0]],[150,'ZONA '+M.zona[1]]].forEach(([y0,l])=>{for(let i=0;i<4;i++)for(let j=0;j<2;j++){const x=262+i*20,y=y0+j*22;S('path',{d:`M${x} ${y+18}L${x+9} ${y}L${x+18} ${y+18}Z`,fill:'var(--card)',stroke:'var(--line)','stroke-width':2,'stroke-linejoin':'round'},ms)}S('text',{class:'tl',x:302,y:y0===22?84:204,'text-anchor':'middle',style:'font-size:12px'},ms).textContent=l});
+  const cw=176;const cgm=S('g',{transform:'translate(176 196)'},ms);S('rect',{x:-cw/2+20,y:-11,width:cw-40,height:22,rx:8,fill:'#FFD23F',stroke:'var(--line)','stroke-width':2},cgm);S('text',{class:'tl',x:0,y:4.5,'text-anchor':'middle',style:'fill:#101008;font-size:11.5px'},cgm).textContent='±3–3,5 km sekali jalan';
+  fill($('mn-pill'),pill(M.status));
+  fill($('mn-info'),row('Zona tenda',`Zona ${M.zona.join(' dan ')} · ${M.markas} markas`),row('Terowongan',M.terowongan),row('Tenda terjauh–Jamarat',M.sekali_jalan_km),row('Pergi-pulang',M.pp_km),H('p',{class:'small mut'},M.pp_catatan+' Skema tidak sesuai skala.'));
+  const B=A.bahaya;
+  fill($('am-bahaya'),H('h3',{},'Tanda bahaya di Armuzna'),H('div',{class:'tags'},B.tanda.map(x=>H('span',{class:'tag'},x))),H('p',{style:'margin:6px 0 0;font-weight:700'},B.tindakan),H('p',{class:'small',style:'margin:6px 0 0'},B.lontar));
+  $('am-src').textContent='Sumber: '+A.sumber;
+}
+
+/* ---------- MADINAH ---------- */
+function buildMadinah(){
+  const M=D.madinah,svg=S('svg',{viewBox:'0 0 360 300',role:'img','aria-label':'Skema area Markaziyah di sekitar Masjid Nabawi'});$('md-fig').prepend(svg);
+  const cx=180,cy=152;
+  S('circle',{cx,cy,r:128,fill:'none',stroke:'var(--grid)','stroke-width':2.5,'stroke-dasharray':'6 6'},svg);
+  S('circle',{cx,cy,r:62,fill:'none',stroke:'var(--grid)','stroke-width':2.5,'stroke-dasharray':'6 6'},svg);
+  S('text',{class:'tl s',x:272,y:56},svg).textContent='±700 m';S('text',{class:'tl s',x:226,y:104},svg).textContent='±50 m';
+  const AR={utara:[cx,46,140],barat:[64,cy,112],selatan:[cx,258,140]};
+  for(const w of M.wilayah){const [x,y,wd]=AR[w.arah]||[cx,cy,100];S('rect',{x:x-wd/2,y:y-20,width:wd,height:40,rx:12,fill:'var(--gl)',stroke:'var(--gr)','stroke-width':2.5},svg);S('text',{class:'tl',x,y:y-2,'text-anchor':'middle',style:'fill:var(--gr)'},svg).textContent=w.nama;S('text',{class:'tl s',x,y:y+13,'text-anchor':'middle'},svg).textContent=w.arah}
+  S('rect',{x:cx-48,y:cy-30,width:96,height:60,rx:10,fill:'var(--gr)',stroke:'var(--line)','stroke-width':3},svg);
+  S('circle',{cx,cy:cy-14,r:9,fill:'#7BC48E',stroke:'#101008','stroke-width':1.5},svg);
+  S('text',{class:'tl',x:cx,y:cy+8,'text-anchor':'middle',style:'fill:#fff;font-size:11px'},svg).textContent='MASJID';S('text',{class:'tl',x:cx,y:cy+21,'text-anchor':'middle',style:'fill:#fff;font-size:11px'},svg).textContent='NABAWI';
+  S('text',{class:'tl s',x:352,y:294,'text-anchor':'end'},svg).textContent='Skematik, tidak sesuai skala';
+  const r27=D.rencana_2027.filter(x=>/Madinah/.test(x.t));
+  fill($('md-card'),H('h3',{},M.zona,pill(M.status)),
+    H('div',{class:'stats'},stat(String(M.sektor),'sektor'),stat(M.jarak.replace(' ke Masjid Nabawi',''),'ke Masjid Nabawi'),stat(M.bus_shalawat?'Ada':'Tidak ada','bus shalawat')),
+    M.wilayah.map(w=>row(w.nama,'sisi '+w.arah)),
+    H('ul',{class:'list'},M.fakta.map(x=>H('li',{},x))),
+    r27.length&&H('h4',{},'Musim 2027'),r27.map(x=>H('p',{class:'small',style:'margin:4px 0'},x.t,' ',pill(x.status))),
+    H('p',{class:'small mut'},'Sumber: '+M.sumber));
+}
+
+/* ---------- DATA ---------- */
+function buildData(){
+  const m=D.meta;
+  const upd=[...D.pembaruan_lapangan].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
+  fill($('dt'),
+    card('Tentang data',row('Versi',m.versi),row('Diperbarui',tgl(m.diperbarui)),row('Musim data',m.musim_data),row('Musim target',m.musim_target),H('p',{class:'small mut'},m.peringatan)),
+    card('Arti label',Object.entries(D.status).map(([k,v])=>row(pill(k),v))),
+    card('Rencana musim 2027',H('p',{class:'small mut',style:'margin:4px 0 0'},D.rencana_2027_info),H('ul',{class:'list'},D.rencana_2027.map(x=>H('li',{},x.t,' ',pill(x.status))))),
+    card('Pembaruan lapangan',upd.length?upd.map(u=>H('div',{class:'upd'},H('b',{},[tgl(u.tanggal),u.waktu_was&&u.waktu_was+' WAS',u.tempat].filter(Boolean).join(' · ')),' ',u.status&&pill(u.status),H('div',{},u.isi),H('div',{class:'small mut'},'Sumber: '+(u.sumber||'–')))):H('p',{class:'small mut'},'Belum ada. Kabar dari lapangan selama operasional haji dicatat di sini, lengkap dengan tanggal, jam WAS, tempat, dan sumber.')),
+    card('Perlu dicek',H('ul',{class:'list'},D.perlu_dicek.map(x=>H('li',{},x)))),
+    card('Sumber',D.sumber.map(s=>row(s.nama,s.isi))),
+    card('Riwayat versi',[...D.changelog].reverse().map(c=>row(`${c.versi} · ${tgl(c.tanggal)}`,c.isi))),
+    card('Cara memperbarui',H('ol',{class:'list small'},m.cara_memperbarui.map(x=>H('li',{},x)))));
+}
+
+/* ---------- mulai ---------- */
+function init(d,csv){
+  D=d;HOT=parseCSV(csv);
+  for(const h of HOT)BY[h.code]=h;for(const s of D.sektor)SEK[s.id]=s;for(const w of D.wilayah)WIL[w.id]=w;for(const t of D.terminal)TER[t.id]=t;
+  RUTE=D.rute.map(r=>({...r,codes:expand(r.hotel).filter(c=>BY[c])}));
+  for(const r of RUTE)for(const c of r.codes)BY[c].rute.push(r.no);
+  for(const h of HOT){if(!h.rute.length)h.rute=[RUTE[0].no]}
+  for(const h of HOT){if(h.poskes){h.near={h,m:0};continue}let b=null;for(const p of HOT)if(p.poskes&&p.sek===h.sek){const m=dist(h,p);if(!b||m<b.m)b={h:p,m}}h.near=b||{h,m:0}}
+  geoInit();for(const h of HOT)[h.x,h.y]=P(h.lat,h.lon);
+  $('sub').textContent=`${D.meta.musim_data} · versi ${D.meta.versi} · diperbarui ${tgl(D.meta.diperbarui)}`;
+  $('warn').textContent=D.meta.peringatan;
+  const parts=[['Makkah',buildMakkah],['Bus',buildBus],['Armuzna',buildArmuzna],['Madinah',buildMadinah],['Data',buildData]];
+  for(const [n,f] of parts){try{f()}catch(e){console.error(e);const x=$('err');x.hidden=false;x.append(H('p',{},`Bagian ${n} gagal dimuat: ${e.message}`))}}
+  show();addEventListener('hashchange',show);
+}
+const get=(u,k)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' ('+r.status+')');return r[k]()});
+Promise.all([get('peta-haji.json','json'),get('hotel-makkah-2026.csv','text')]).then(([d,c])=>init(d,c)).catch(e=>{const x=$('err');x.hidden=false;fill(x,H('h3',{},'Data peta belum bisa dimuat'),H('p',{class:'small'},String(e.message||e)),H('p',{class:'small mut'},'Halaman ini membaca peta-haji.json dan hotel-makkah-2026.csv dari folder yang sama. Bila dibuka dari komputer, jalankan server lokal, misalnya python3 -m http.server.'));$('sub').textContent='Data gagal dimuat'});
+})();
+</script>
+</body>
+</html>
