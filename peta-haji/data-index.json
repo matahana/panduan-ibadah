@@ -1,0 +1,84 @@
+{
+ "nama": "Peta Haji Indonesia: katalog data",
+ "versi": "0.2.0",
+ "diperbarui": "2026-12-15",
+ "musim_data": "Haji 1447 H / 2026 M",
+ "koordinat": "WGS84, derajat desimal",
+ "repositori": "https://github.com/matahana/panduan-ibadah",
+ "folder": "peta-haji/",
+ "panduan": "https://github.com/matahana/panduan-ibadah/blob/main/peta-haji/DATA.md",
+ "halaman": "https://matahana.github.io/panduan-ibadah/peta-haji/",
+ "peringatan": "Peta untuk edukasi dan persiapan. Jarak adalah perkiraan dan bisa berbeda antarsumber. Hotel, rute bus, dan tenda musim 2027 belum diumumkan. Ikuti informasi PPIH/Kemenhaj dan arahan petugas.",
+ "lisensi": {
+  "data_osm": "© OpenStreetMap contributors, ODbL 1.0 (fasilitas dari OSM, titik Masjid Nabawi, garis ruas OSRM)",
+  "data_lain": "Belum ada berkas LICENSE di repositori; hubungi pemilik sebelum dipakai di luar edukasi"
+ },
+ "tidak_disertakan": [
+  "Data pribadi petugas (nama, nomor identitas) dari lapisan Pos Muzdalifah dan Pos MCR pada My Maps",
+  "Koordinat RS Hera dan Saudi German (belum tersimpan)"
+ ],
+ "berkas": [
+  {
+   "berkas": "peta-haji.json",
+   "format": "json",
+   "deskripsi": "Data utama: sektor, terminal, rute bus, Armuzna (titik, ruas, hari), Madinah, rencana 2027, pembaruan lapangan, perlu dicek, sumber, changelog",
+   "peran": "sumber utama",
+   "ukuran_byte": 36604,
+   "sha256": "6066894f3a17d0d18ffc5882cf730c510d731b9dd9bca8db123f9f08659de9e6",
+   "url_pages": "https://matahana.github.io/panduan-ibadah/peta-haji/peta-haji.json",
+   "url_raw": "https://raw.githubusercontent.com/matahana/panduan-ibadah/main/peta-haji/peta-haji.json"
+  },
+  {
+   "berkas": "hotel-makkah-2026.csv",
+   "format": "csv",
+   "deskripsi": "177 hotel Makkah: code, name, lat, lon, km (garis lurus ke Ka'bah), cap (kapasitas), wil (wilayah), poskes (ya/tidak)",
+   "peran": "sumber utama",
+   "ukuran_byte": 11020,
+   "sha256": "27460bb922eb8aee402afc7ae86f7c2624274c3a78f188d19e461745c900ace0",
+   "url_pages": "https://matahana.github.io/panduan-ibadah/peta-haji/hotel-makkah-2026.csv",
+   "url_raw": "https://raw.githubusercontent.com/matahana/panduan-ibadah/main/peta-haji/hotel-makkah-2026.csv",
+   "baris": 177
+  },
+  {
+   "berkas": "fasilitas-kesehatan.json",
+   "format": "json",
+   "deskripsi": "Rumah sakit, klinik, pusat kesehatan di Makkah, Mina, Muzdalifah, Arafah, Madinah, beserta sumber dan status",
+   "peran": "sumber utama",
+   "ukuran_byte": 25211,
+   "sha256": "7688800548fc899d19c0ea6fe430795d7c5526a9680115e89361191785fa9e03",
+   "url_pages": "https://matahana.github.io/panduan-ibadah/peta-haji/fasilitas-kesehatan.json",
+   "url_raw": "https://raw.githubusercontent.com/matahana/panduan-ibadah/main/peta-haji/fasilitas-kesehatan.json",
+   "jumlah": 96
+  },
+  {
+   "berkas": "fasilitas-kesehatan.csv",
+   "format": "csv",
+   "deskripsi": "Isi fasilitas-kesehatan.json dalam bentuk tabel datar",
+   "peran": "turunan",
+   "ukuran_byte": 11253,
+   "sha256": "041a6f3a936e7c6a5b9bcc480debe5b475c95d0ef187ac7577bdc88c198c6681",
+   "url_pages": "https://matahana.github.io/panduan-ibadah/peta-haji/fasilitas-kesehatan.csv",
+   "url_raw": "https://raw.githubusercontent.com/matahana/panduan-ibadah/main/peta-haji/fasilitas-kesehatan.csv",
+   "baris": 96
+  },
+  {
+   "berkas": "peta-haji.geojson",
+   "format": "geojson",
+   "deskripsi": "Semua titik dan garis dalam satu FeatureCollection; kolom properties.layer menandai lapisan",
+   "peran": "turunan",
+   "ukuran_byte": 92641,
+   "sha256": "50c9e6af8d04b1b74e02efd11609b21ff8951f2033e66edecd89266409819a5a",
+   "url_pages": "https://matahana.github.io/panduan-ibadah/peta-haji/peta-haji.geojson",
+   "url_raw": "https://raw.githubusercontent.com/matahana/panduan-ibadah/main/peta-haji/peta-haji.geojson",
+   "fitur": 307,
+   "lapisan": [
+    "fasilitas_kesehatan",
+    "hotel",
+    "ruas_armuzna",
+    "rute_bus_skematik",
+    "terminal_bus",
+    "titik_acuan"
+   ]
+  }
+ ]
+}

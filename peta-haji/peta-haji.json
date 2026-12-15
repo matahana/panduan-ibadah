@@ -1,192 +1,2193 @@
 {
-  "meta": {
-    "nama": "Peta Haji Indonesia",
-    "versi": "0.1.1",
-    "diperbarui": "2026-12-15",
-    "musim_data": "Haji 1447 H / 2026 M",
-    "musim_target": "Haji 1448 H / 2027 M",
-    "peringatan": "Peta untuk edukasi dan persiapan. Jarak adalah perkiraan dan bisa berbeda antarsumber. Hotel, rute bus, dan tenda musim 2027 belum diumumkan. Ikuti informasi PPIH/Kemenhaj dan arahan petugas.",
-    "cara_memperbarui": [
-      "Sumber data: peta-haji.json dan hotel-makkah-2026.csv (folder peta-haji/ di repositori matahana/panduan-ibadah). Halaman hanya membaca kedua file ini.",
-      "Setiap perubahan: naikkan versi, ganti tanggal diperbarui, tambah satu baris changelog, dan tulis sumbernya.",
-      "Kabar dari lapangan masuk ke pembaruan_lapangan: tanggal, waktu WAS, tempat, isi, sumber, status.",
-      "Data 2027 hanya diisi setelah ada pengumuman resmi; sebelum itu beri status belum_final.",
-      "Jalankan python3 peta-haji/tools/check.py, lalu commit dan push; GitHub Pages menyajikan folder ini langsung, tanpa langkah build."
-    ]
-  },
-  "status": {
-    "data": "Angka dari sumber yang disebut",
-    "perkiraan": "Perkiraan, atau berbeda antarsumber",
-    "skematik": "Posisi atau arah digambar, bukan hasil survei",
-    "belum_final": "Menunggu penetapan musim 2027"
-  },
-  "titik": {
-    "kabah": { "nama": "Ka'bah, Masjidil Haram", "lat": 21.4225, "lon": 39.8262, "status": "data" }
-  },
-  "wilayah": [
-    { "id": "SYISYAH", "nama": "Syisyah", "warna": "bl" },
-    { "id": "RAUDHAH", "nama": "Raudhah", "warna": "pu" },
-    { "id": "JARWAL", "nama": "Jarwal", "warna": "or" },
-    { "id": "MISFALAH", "nama": "Misfalah", "warna": "gr" },
-    { "id": "AZIZIAH", "nama": "Aziziyah", "warna": "rd" }
+ "meta": {
+  "nama": "Peta Haji Indonesia",
+  "versi": "0.2.0",
+  "diperbarui": "2026-12-15",
+  "musim_data": "Haji 1447 H / 2026 M",
+  "musim_target": "Haji 1448 H / 2027 M",
+  "peringatan": "Peta untuk edukasi dan persiapan. Jarak adalah perkiraan dan bisa berbeda antarsumber. Hotel, rute bus, dan tenda musim 2027 belum diumumkan. Ikuti informasi PPIH/Kemenhaj dan arahan petugas.",
+  "cara_memperbarui": [
+   "Sumber data: peta-haji.json, hotel-makkah-2026.csv, fasilitas-kesehatan.json (folder peta-haji/ di repositori matahana/panduan-ibadah). Halaman hanya membaca ketiga berkas ini. peta-haji.geojson dibuat otomatis dengan tools/export_geojson.py.",
+   "Setiap perubahan: naikkan versi, ganti tanggal diperbarui, tambah satu baris changelog, dan tulis sumbernya.",
+   "Kabar dari lapangan masuk ke pembaruan_lapangan: tanggal, waktu WAS, tempat, isi, sumber, status.",
+   "Data 2027 hanya diisi setelah ada pengumuman resmi; sebelum itu beri status belum_final.",
+   "Jalankan python3 peta-haji/tools/check.py dan python3 peta-haji/tools/export_geojson.py, lalu commit dan push; GitHub Pages menyajikan folder ini langsung, tanpa langkah build."
   ],
-  "makkah": {
-    "ringkas": "177 hotel dalam 10 sektor. Nomor hotel diawali kode sektor: 705 = sektor 7, 1001 = sektor 10.",
-    "catatan_koordinat": "Titik hotel dari My Maps \"Kesehatan Haji 2026\". Jarak ke Ka'bah dan ke Armuzna adalah garis lurus, bukan jarak jalan.",
-    "status": "data"
+  "berkas": {
+   "peta-haji.json": "Data utama",
+   "hotel-makkah-2026.csv": "177 hotel Makkah",
+   "fasilitas-kesehatan.json": "Rumah sakit, klinik, pusat kesehatan",
+   "peta-haji.geojson": "Semua titik dan garis untuk QGIS, R sf, Python geopandas",
+   "data-index.json": "Katalog berkas, tautan unduh, skema, lisensi"
+  }
+ },
+ "status": {
+  "data": "Angka dari sumber yang disebut",
+  "perkiraan": "Perkiraan, atau berbeda antarsumber",
+  "skematik": "Posisi atau arah digambar, bukan hasil survei",
+  "belum_final": "Menunggu penetapan musim 2027"
+ },
+ "titik": {
+  "kabah": {
+   "nama": "Ka'bah, Masjidil Haram",
+   "lat": 21.4225,
+   "lon": 39.8262,
+   "status": "data"
   },
-  "sektor": [
-    { "id": 1, "wilayah": "Syisyah", "hotel": 32, "kapasitas": 20126, "kode": "101–132", "kantor": { "kode": 121, "nama": "Tayeb" }, "embarkasi": "SUB", "terminal": "syib-amir", "kabah_km": { "rata": 3.85, "min": 3.58, "maks": 4.07 }, "poskes": { "kode": [115, 121, 127, 132], "maks_m": 243 }, "rs": { "nama": "King Faisal", "km": 0.79 }, "kkhi_km": 5.25, "jamarat_km": 1.67, "mina_km": 3.88, "muzdalifah_km": 7.36, "arafah_km": 14.11, "tetangga": { "sektor": 2, "km": 0.25 }, "jalan_kaki_kabah_km": 5.16 },
-    { "id": 2, "wilayah": "Syisyah", "hotel": 22, "kapasitas": 19315, "kode": "201–222", "kantor": { "kode": 206, "nama": "Emaar Al Taqwa" }, "embarkasi": "SOC (kloter 4)", "terminal": "syib-amir", "kabah_km": { "rata": 3.59, "min": 3.21, "maks": 3.84 }, "poskes": { "kode": [203, 206, 210, 212], "maks_m": 554 }, "rs": { "nama": "King Faisal", "km": 0.57 }, "kkhi_km": 5.23, "jamarat_km": 1.76, "mina_km": 4.06, "muzdalifah_km": 7.50, "arafah_km": 14.28, "tetangga": { "sektor": 1, "km": 0.25 }, "jalan_kaki_kabah_km": 4.36 },
-    { "id": 3, "wilayah": "Syisyah–Raudhah", "hotel": 19, "kapasitas": 20857, "kode": "301–319", "kantor": { "kode": 308, "nama": "Moro Alalameyah" }, "embarkasi": "UPG (indikasi)", "terminal": "syib-amir", "kabah_km": { "rata": 3.24, "min": 2.84, "maks": 3.47 }, "poskes": { "kode": [305, 308, 311, 313], "maks_m": 353 }, "rs": { "nama": "King Faisal", "km": 0.52 }, "kkhi_km": 5.05, "jamarat_km": 1.78, "mina_km": 4.21, "muzdalifah_km": 7.56, "arafah_km": 14.38, "tetangga": { "sektor": 2, "km": 0.40 }, "jalan_kaki_kabah_km": 4.15 },
-    { "id": 4, "wilayah": "Syisyah–Raudhah", "hotel": 23, "kapasitas": 20187, "kode": "401–423", "kantor": { "kode": 406, "nama": "Oriens" }, "embarkasi": "LOP", "terminal": "syib-amir", "kabah_km": { "rata": 2.82, "min": 2.67, "maks": 3.16 }, "poskes": { "kode": [406, 408, 410, 423], "maks_m": 466 }, "rs": { "nama": "King Faisal", "km": 0.37 }, "kkhi_km": 5.39, "jamarat_km": 2.28, "mina_km": 4.74, "muzdalifah_km": 8.07, "arafah_km": 14.90, "tetangga": { "sektor": 5, "km": 0.39 }, "jalan_kaki_kabah_km": 3.53 },
-    { "id": 5, "wilayah": "Raudhah", "hotel": 18, "kapasitas": 20863, "kode": "501–518", "kantor": { "kode": 502, "nama": "Safwat Alsharooq" }, "embarkasi": "SOC (kloter 44)", "terminal": "syib-amir", "kabah_km": { "rata": 2.51, "min": 2.28, "maks": 2.72 }, "poskes": { "kode": [502, 506, 512, 516], "maks_m": 196 }, "rs": { "nama": "King Faisal", "km": 0.65 }, "kkhi_km": 5.62, "jamarat_km": 2.65, "mina_km": 5.12, "muzdalifah_km": 8.42, "arafah_km": 15.27, "tetangga": { "sektor": 4, "km": 0.39 }, "jalan_kaki_kabah_km": 3.35 },
-    { "id": 6, "wilayah": "Jarwal", "hotel": 13, "kapasitas": 20420, "kode": "601–613", "kantor": { "kode": 601, "nama": "Burj Al Wahda Almutamayiz" }, "kantor_catatan": "Infografik bus menandai 605 (Abraj Almisk) sebagai kantor sektor; perlu dicek.", "embarkasi": "BTJ (dan 4 embarkasi lain yang belum diketahui)", "terminal": "jabal-kabah", "kabah_km": { "rata": 2.06, "min": 2.01, "maks": 2.17 }, "poskes": { "kode": [601, 602, 605, 611], "maks_m": 148 }, "rs": { "nama": "King Abdulaziz", "km": 1.65 }, "kkhi_km": 8.08, "jamarat_km": 6.58, "mina_km": 9.12, "muzdalifah_km": 11.98, "arafah_km": 18.87, "tetangga": { "sektor": 7, "km": 2.79 }, "jalan_kaki_kabah_km": 2.61 },
-    { "id": 7, "wilayah": "Misfalah", "hotel": 17, "kapasitas": 21251, "kode": "701–717", "kantor": { "kode": 710, "nama": "Lulua Almashaeir" }, "embarkasi": "YIA, JKG", "terminal": "ajyad", "kabah_km": { "rata": 2.19, "min": 2.00, "maks": 2.38 }, "poskes": { "kode": [701, 705, 710, 714], "maks_m": 155 }, "rs": { "nama": "Ajyad Emergency", "km": 1.92 }, "kkhi_km": 5.95, "jamarat_km": 5.73, "mina_km": 8.06, "muzdalifah_km": 10.28, "arafah_km": 17.03, "tetangga": { "sektor": 8, "km": 0.28 }, "jalan_kaki_kabah_km": 2.46 },
-    { "id": 8, "wilayah": "Misfalah", "hotel": 13, "kapasitas": 19780, "kode": "801–813", "kantor": { "kode": 811, "nama": "Al Jabri" }, "embarkasi": "belum ditemukan", "terminal": "ajyad", "kabah_km": { "rata": 2.42, "min": 1.97, "maks": 2.71 }, "poskes": { "kode": [801, 805, 808, 811], "maks_m": 165 }, "rs": { "nama": "Ajyad Emergency", "km": 2.16 }, "kkhi_km": 6.13, "jamarat_km": 6.00, "mina_km": 8.32, "muzdalifah_km": 10.50, "arafah_km": 17.22, "tetangga": { "sektor": 7, "km": 0.28 }, "jalan_kaki_kabah_km": 2.80 },
-    { "id": 9, "wilayah": "Misfalah", "hotel": 19, "kapasitas": 21239, "kode": "901–919", "kantor": { "kode": 909, "nama": "Durrat Rahaf" }, "embarkasi": "SOC (kloter 75, kesaksian)", "terminal": "ajyad", "kabah_km": { "rata": 2.47, "min": 2.41, "maks": 2.68 }, "poskes": { "kode": [902, 906, 907, 909, 914], "maks_m": 250 }, "rs": { "nama": "Ajyad Emergency", "km": 2.18 }, "kkhi_km": 5.72, "jamarat_km": 5.73, "mina_km": 8.00, "muzdalifah_km": 10.11, "arafah_km": 16.83, "tetangga": { "sektor": 7, "km": 0.37 }, "jalan_kaki_kabah_km": 3.17 },
-    { "id": 10, "wilayah": "Aziziyah", "hotel": 1, "catatan_hotel": "1 kompleks, 10 menara (Hidaya Towers)", "kapasitas": 21380, "kode": "1001", "kantor": { "kode": 1001, "nama": "Hidaya Tower" }, "embarkasi": "JKB, PDG, BDJ", "terminal": "jabal-kabah", "kabah_km": { "rata": 6.45, "min": 6.45, "maks": 6.45 }, "kabah_catatan": "Garis lurus 6,45 km. Sumber berita menyebut ±8,8 km, ada juga yang menyebut 5–7 km.", "poskes": { "kode": [1001], "maks_m": 0 }, "rs": { "nama": "King Abdullah Medical City", "km": 0.95 }, "kkhi_km": 0.50, "jamarat_km": 3.64, "mina_km": 3.63, "muzdalifah_km": 4.07, "arafah_km": 10.67, "tetangga": { "sektor": 3, "km": 5.09 }, "jalan_kaki_kabah_km": 8.29 }
-  ],
-  "terminal": [
-    { "id": "syib-amir", "nama": "Syib Amir", "warna": "bl", "wilayah": "Syisyah dan Raudhah (sektor 1–5)", "lat": 21.42897, "lon": 39.83055, "kabah_km": 0.85, "status": "perkiraan" },
-    { "id": "jabal-kabah", "nama": "Jabal Ka'bah", "warna": "or", "wilayah": "Jarwal (sektor 6) dan Aziziyah (sektor 10)", "lat": 21.43063, "lon": 39.81697, "kabah_km": 1.32, "status": "perkiraan" },
-    { "id": "ajyad", "nama": "Ajyad", "warna": "gr", "wilayah": "Misfalah (sektor 7–9)", "lat": 21.41600, "lon": 39.82740, "kabah_km": 0.73, "status": "perkiraan" }
-  ],
-  "rute": [
-    { "no": 1, "terminal": "syib-amir", "hotel": [[417, 423], [517, 518]], "kantor": null, "jalan_km": 4.1 },
-    { "no": 2, "terminal": "syib-amir", "hotel": [[301, 305]], "kantor": null, "jalan_km": 3.1 },
-    { "no": 3, "terminal": "syib-amir", "hotel": [[210, 214], [306, 319]], "kantor": 308, "jalan_km": 3.5 },
-    { "no": 4, "terminal": "syib-amir", "hotel": [[215, 222]], "kantor": null, "jalan_km": 3.3 },
-    { "no": 5, "terminal": "syib-amir", "hotel": [[123, 132]], "kantor": null, "jalan_km": 4.2 },
-    { "no": 6, "terminal": "syib-amir", "hotel": [[201, 209]], "kantor": 206, "jalan_km": 4.3 },
-    { "no": 7, "terminal": "syib-amir", "hotel": [[101, 113], [116, 122]], "kantor": 121, "jalan_km": 4.7 },
-    { "no": 8, "terminal": "syib-amir", "hotel": [[114, 115]], "kantor": null, "jalan_km": 4.8 },
-    { "no": 9, "terminal": "syib-amir", "hotel": [[512, 516]], "kantor": null, "jalan_km": 2.3 },
-    { "no": 10, "terminal": "syib-amir", "hotel": [[401, 416]], "kantor": 406, "jalan_km": 3.4 },
-    { "no": 11, "terminal": "syib-amir", "hotel": [[501, 511]], "kantor": 502, "jalan_km": 2.5 },
-    { "no": 12, "terminal": "jabal-kabah", "hotel": [[601, 603]], "kantor": null, "jalan_km": 1.7 },
-    { "no": 13, "terminal": "jabal-kabah", "hotel": [[604, 613]], "kantor": 605, "jalan_km": 3.2 },
-    { "no": 14, "terminal": "jabal-kabah", "hotel": [[1001, 1001]], "blok": "Hidaya blok A/C", "kantor": 1001, "jalan_km": 9.4 },
-    { "no": 15, "terminal": "jabal-kabah", "hotel": [[1001, 1001]], "blok": "Hidaya blok S/D", "kantor": null, "jalan_km": 9.4 },
-    { "no": 16, "terminal": "ajyad", "hotel": [[901, 907]], "kantor": null, "jalan_km": 2.8 },
-    { "no": 17, "terminal": "ajyad", "hotel": [[707, 708], [711, 717]], "kantor": null, "jalan_km": 2.4 },
-    { "no": 18, "terminal": "ajyad", "hotel": [[701, 706], [709, 710], [801, 806]], "kantor": 710, "jalan_km": 2.3 },
-    { "no": 19, "terminal": "ajyad", "hotel": [[807, 812]], "kantor": 811, "jalan_km": 3.9 },
-    { "no": 20, "terminal": "ajyad", "hotel": [[908, 916], [919, 919]], "kantor": 909, "jalan_km": 3.4 },
-    { "no": 21, "terminal": "ajyad", "hotel": [[813, 813], [917, 918]], "kantor": null, "jalan_km": 3.0 }
-  ],
-  "bus": {
-    "ringkas": "21 rute, 3 terminal, gratis, 24 jam (musim 2026).",
-    "sumber_rute": "Infografik \"Terminal Bus Shalawat 1447/2026\" (pembuat belum diketahui), dicocokkan dengan 177 hotel.",
-    "catatan_garis": "Garis di peta lurus dari titik tengah hotel ke terminal, hanya skema. Jarak jalan dihitung lewat OSRM dari data OpenStreetMap dan bersifat ilustratif. Jalur resmi diatur PPIH.",
-    "fakta": [
-      { "t": "11.990 trip selama operasional 2026", "sumber": "Kemenhaj via NU Online dan Bisnis", "status": "data" },
-      { "t": "52 bus khusus disabilitas dengan suspensi hidrolik", "sumber": "NU Online, 27 Apr 2026", "status": "data" },
-      { "t": "Konsorsium 6 operator; 458 unit aktif setelah Armuzna", "sumber": "beritajatim", "status": "data" },
-      { "t": "Halte rata-rata kurang dari 100 m dari hotel; jumlah halte 74 (beritajatim) atau 79 (Tirto)", "sumber": "beritajatim, Tirto", "status": "perkiraan" },
-      { "t": "Terminal Ajyad memakai buka-tutup gerbang per bus agar tidak menumpuk", "sumber": "Metro TV, 11 Mei 2026", "status": "data" },
-      { "t": "Kartu rute memuat nomor dan warna rute yang sama dengan stiker bus; petugas halte siaga 24 jam", "sumber": "pemberitaan 2026", "status": "data" }
-    ],
-    "jeda_armuzna": {
-      "berhenti": "22 Mei 2026, 18.00 WAS (5 Dzulhijjah)",
-      "beroperasi_lagi": "31 Mei 2026, 01.00 WAS (14 Dzulhijjah)",
-      "pembanding": "2025: berhenti 1–10 Juni",
-      "status": "data"
-    },
-    "bekal_2027": [
-      "Siapkan sekitar 9 hari tanpa bus menjelang Armuzna: hemat tenaga, perbanyak ibadah di hotel. Jadwal 2027 mengikuti pengumuman PPIH.",
-      "Hindari jam padat tepat setelah shalat: tunggu 30–60 menit, baru antre.",
-      "Cegah salah naik bus: cocokkan nomor dan warna di kartu rute dengan stiker bus; tunjukkan kartu ke petugas halte bila bingung.",
-      "Lansia dan pasien jantung: pilih jam sepi, bawa air, jangan berdesakan. Nyeri dada, sesak berat, atau pingsan: segera panggil petugas."
-    ]
+  "jamarat": {
+   "nama": "Jamarat",
+   "lat": 21.42189,
+   "lon": 39.8702,
+   "status": "data",
+   "sumber": "mymaps-2026"
   },
-  "armuzna": {
-    "titik": [
-      { "id": "MK", "nama": "Makkah", "sub": "Masjidil Haram", "lat": 21.4225, "lon": 39.826 },
-      { "id": "MN", "nama": "Mina", "sub": "Jamarat dan tenda", "lat": 21.416, "lon": 39.886 },
-      { "id": "MZ", "nama": "Muzdalifah", "sub": "mabit", "lat": 21.390, "lon": 39.928 },
-      { "id": "AR", "nama": "Arafah", "sub": "wukuf", "lat": 21.356, "lon": 39.982 }
-    ],
-    "titik_status": "skematik",
-    "ruas": [
-      { "id": "MK-MN", "dari": "MK", "ke": "MN", "km": "±8 km", "status": "perkiraan" },
-      { "id": "MK-AR", "dari": "MK", "ke": "AR", "km": "±20 km", "status": "perkiraan" },
-      { "id": "AR-MZ", "dari": "AR", "ke": "MZ", "km": "±7 km", "status": "perkiraan" },
-      { "id": "MZ-MN", "dari": "MZ", "ke": "MN", "km": "±5 km", "status": "perkiraan", "catatan": "Angka paling lemah: perkiraan penulis dari selisih jarak dan koordinat. Cek ke peta PPIH." }
-    ],
-    "hari": [
-      { "id": "d8", "tgl": "8", "judul": "Tarwiyah", "sub": "Menuju Arafah", "aktif": ["MK", "AR"], "rute": ["MK-AR"], "info": [ { "t": "Naik bus ±20 km dari Makkah ke Arafah" }, { "t": "Yang mengerjakan sunnah tarwiyah bermalam di Mina dulu", "n": "mut" } ] },
-      { "id": "d9", "tgl": "9", "judul": "Wukuf", "sub": "Rukun haji di Arafah", "aktif": ["AR"], "rute": [], "info": [ { "t": "Puncak haji: wukuf" }, { "t": "Tubuh banyak diam; beban utamanya panas", "n": "or" }, { "t": "Minum sesuai anjuran dokter", "n": "gr" } ] },
-      { "id": "d9m", "tgl": "9 malam", "judul": "Muzdalifah", "sub": "Setelah magrib", "aktif": ["MZ"], "rute": ["AR-MZ"], "info": [ { "t": "±7 km ke Muzdalifah untuk mabit" }, { "t": "Murur: lansia dan risiko tinggi melintas tanpa turun", "n": "gr" }, { "t": "Rujukan: QS Al-Baqarah 198", "n": "mut" } ] },
-      { "id": "d10", "tgl": "10", "judul": "Iduladha", "sub": "Mina, lontar Aqabah", "aktif": ["MN"], "rute": ["MZ-MN"], "info": [ { "t": "±5 km ke Mina" }, { "t": "Lontar jumrah Aqabah, lalu tahalul" }, { "t": "Thawaf ifadah boleh menyusul", "n": "mut" } ] },
-      { "id": "d11", "tgl": "11–12", "judul": "Tasyrik", "sub": "Lontar tiga jumrah", "aktif": ["MN"], "rute": [], "info": [ { "t": "Pergi-pulang tenda–Jamarat ±4,5–9 km sehari, jalan kaki", "n": "or" }, { "t": "Bergantung lokasi tenda", "n": "mut" } ] },
-      { "id": "d12", "tgl": "12–13", "judul": "Nafar", "sub": "Kembali ke Makkah", "aktif": ["MN", "MK"], "rute": ["MK-MN"], "balik": ["MK-MN"], "info": [ { "t": "12 Dzulhijjah: nafar awal, keluar Mina sebelum magrib" }, { "t": "13 Dzulhijjah: nafar tsani, lontar lalu kembali" }, { "t": "Rujukan: QS Al-Baqarah 203", "n": "mut" } ] },
-      { "id": "d14", "tgl": "14", "judul": "Di Makkah", "sub": "Armuzna selesai", "aktif": ["MK"], "rute": [], "info": [ { "t": "Istirahat, pulihkan tenaga", "n": "gr" }, { "t": "Thawaf ifadah (bila belum): kerjakan dengan tenang" }, { "t": "Thawaf wada': saat akan meninggalkan Makkah" } ] }
-    ],
-    "catatan_fiqih": "Hukum murur, tarwiyah, dan badal lontar: ikuti pembimbing ibadah.",
-    "mina": {
-      "zona": [3, 5],
-      "markas": 61,
-      "terowongan": "Muaisim (3 terowongan)",
-      "sekali_jalan_km": "±3–3,5 km (tenda terjauh ke Jamarat)",
-      "pp_km": "±4,5–9 km per hari",
-      "pp_catatan": "PPIH menyebut ±4,5 km; simulasi MCH 7–8 km; video Seri 3 sampai 9 km.",
-      "status": "perkiraan"
-    },
-    "bahaya": {
-      "tanda": ["Nyeri dada", "Sesak", "Berdebar", "Mau pingsan"],
-      "tindakan": "Berhenti, cari tempat teduh, panggil petugas.",
-      "lontar": "Jangan memaksakan melontar; tanyakan soal badal ke pembimbing."
-    },
-    "sumber": "Kemenag/PPIH, Kemenhaj, NU Online, detikHikmah, Metro TV (2022–2026)"
+  "mina_tenda": {
+   "nama": "Tenda Mina, Misi Haji Indonesia",
+   "lat": 21.41852,
+   "lon": 39.89453,
+   "status": "data",
+   "sumber": "mymaps-2026"
   },
-  "madinah": {
-    "zona": "Markaziyah",
+  "muzdalifah": {
+   "nama": "Muzdalifah, area mabit",
+   "lat": 21.3932,
+   "lon": 39.91681,
+   "status": "data",
+   "sumber": "mymaps-2026"
+  },
+  "arafah": {
+   "nama": "Arafah, tenda Indonesia",
+   "lat": 21.36974,
+   "lon": 39.97844,
+   "status": "data",
+   "sumber": "mymaps-2026"
+  },
+  "masjid_nabawi": {
+   "nama": "Masjid Nabawi",
+   "lat": 24.46865,
+   "lon": 39.61117,
+   "status": "perkiraan",
+   "sumber": "osm",
+   "osm": "w461699097",
+   "catatan": "Titik tengah bangunan di OpenStreetMap"
+  }
+ },
+ "wilayah": [
+  {
+   "id": "SYISYAH",
+   "nama": "Syisyah",
+   "warna": "bl"
+  },
+  {
+   "id": "RAUDHAH",
+   "nama": "Raudhah",
+   "warna": "pu"
+  },
+  {
+   "id": "JARWAL",
+   "nama": "Jarwal",
+   "warna": "or"
+  },
+  {
+   "id": "MISFALAH",
+   "nama": "Misfalah",
+   "warna": "gr"
+  },
+  {
+   "id": "AZIZIAH",
+   "nama": "Aziziyah",
+   "warna": "rd"
+  }
+ ],
+ "makkah": {
+  "ringkas": "177 hotel dalam 10 sektor. Nomor hotel diawali kode sektor: 705 = sektor 7, 1001 = sektor 10.",
+  "catatan_koordinat": "Titik hotel dari My Maps \"Kesehatan Haji 2026\". Jarak ke Ka'bah dan ke Armuzna adalah garis lurus, bukan jarak jalan.",
+  "status": "data"
+ },
+ "sektor": [
+  {
+   "id": 1,
+   "wilayah": "Syisyah",
+   "hotel": 32,
+   "kapasitas": 20126,
+   "kode": "101–132",
+   "kantor": {
+    "kode": 121,
+    "nama": "Tayeb"
+   },
+   "embarkasi": "SUB",
+   "terminal": "syib-amir",
+   "kabah_km": {
+    "rata": 3.85,
+    "min": 3.58,
+    "maks": 4.07
+   },
+   "poskes": {
+    "kode": [
+     115,
+     121,
+     127,
+     132
+    ],
+    "maks_m": 243
+   },
+   "rs": {
+    "nama": "King Faisal",
+    "km": 0.79
+   },
+   "kkhi_km": 5.25,
+   "jamarat_km": 1.67,
+   "mina_km": 3.88,
+   "muzdalifah_km": 7.36,
+   "arafah_km": 14.11,
+   "tetangga": {
+    "sektor": 2,
+    "km": 0.25
+   },
+   "jalan_kaki_kabah_km": 5.16
+  },
+  {
+   "id": 2,
+   "wilayah": "Syisyah",
+   "hotel": 22,
+   "kapasitas": 19315,
+   "kode": "201–222",
+   "kantor": {
+    "kode": 206,
+    "nama": "Emaar Al Taqwa"
+   },
+   "embarkasi": "SOC (kloter 4)",
+   "terminal": "syib-amir",
+   "kabah_km": {
+    "rata": 3.59,
+    "min": 3.21,
+    "maks": 3.84
+   },
+   "poskes": {
+    "kode": [
+     203,
+     206,
+     210,
+     212
+    ],
+    "maks_m": 554
+   },
+   "rs": {
+    "nama": "King Faisal",
+    "km": 0.57
+   },
+   "kkhi_km": 5.23,
+   "jamarat_km": 1.76,
+   "mina_km": 4.06,
+   "muzdalifah_km": 7.5,
+   "arafah_km": 14.28,
+   "tetangga": {
+    "sektor": 1,
+    "km": 0.25
+   },
+   "jalan_kaki_kabah_km": 4.36
+  },
+  {
+   "id": 3,
+   "wilayah": "Syisyah–Raudhah",
+   "hotel": 19,
+   "kapasitas": 20857,
+   "kode": "301–319",
+   "kantor": {
+    "kode": 308,
+    "nama": "Moro Alalameyah"
+   },
+   "embarkasi": "UPG (indikasi)",
+   "terminal": "syib-amir",
+   "kabah_km": {
+    "rata": 3.24,
+    "min": 2.84,
+    "maks": 3.47
+   },
+   "poskes": {
+    "kode": [
+     305,
+     308,
+     311,
+     313
+    ],
+    "maks_m": 353
+   },
+   "rs": {
+    "nama": "King Faisal",
+    "km": 0.52
+   },
+   "kkhi_km": 5.05,
+   "jamarat_km": 1.78,
+   "mina_km": 4.21,
+   "muzdalifah_km": 7.56,
+   "arafah_km": 14.38,
+   "tetangga": {
+    "sektor": 2,
+    "km": 0.4
+   },
+   "jalan_kaki_kabah_km": 4.15
+  },
+  {
+   "id": 4,
+   "wilayah": "Syisyah–Raudhah",
+   "hotel": 23,
+   "kapasitas": 20187,
+   "kode": "401–423",
+   "kantor": {
+    "kode": 406,
+    "nama": "Oriens"
+   },
+   "embarkasi": "LOP",
+   "terminal": "syib-amir",
+   "kabah_km": {
+    "rata": 2.82,
+    "min": 2.67,
+    "maks": 3.16
+   },
+   "poskes": {
+    "kode": [
+     406,
+     408,
+     410,
+     423
+    ],
+    "maks_m": 466
+   },
+   "rs": {
+    "nama": "King Faisal",
+    "km": 0.37
+   },
+   "kkhi_km": 5.39,
+   "jamarat_km": 2.28,
+   "mina_km": 4.74,
+   "muzdalifah_km": 8.07,
+   "arafah_km": 14.9,
+   "tetangga": {
     "sektor": 5,
-    "jarak": "±50–700 m ke Masjid Nabawi",
-    "wilayah": [
-      { "nama": "Syamaliyah", "arah": "utara" },
-      { "nama": "Gharbiyah", "arah": "barat" },
-      { "nama": "Janubiyah", "arah": "selatan" }
-    ],
-    "bus_shalawat": false,
-    "fakta": [
-      "Semua jemaah reguler menginap di Markaziyah, ring utama sekitar Masjid Nabawi.",
-      "Cukup jalan kaki; tidak ada bus shalawat di Madinah.",
-      "Jumlah hotel Madinah berbeda antarsumber (100 dan 118), sehingga tidak ditulis di sini."
-    ],
-    "sumber": "Daker Madinah musim 2026, via media",
-    "status": "skematik"
+    "km": 0.39
+   },
+   "jalan_kaki_kabah_km": 3.53
   },
-  "rencana_2027": [
-    { "t": "Makkah: prioritas Jarwal, Misfalah, Syisyah, Raudhah; maksimal 30 menit ke Masjidil Haram", "status": "belum_final" },
-    { "t": "Madinah: wajib Markaziyah", "status": "belum_final" },
-    { "t": "Tenda Arafah dan Mina masih dimatangkan", "status": "belum_final" },
-    { "t": "Keberangkatan jemaah dimulai 10 April 2027", "status": "belum_final" }
+  {
+   "id": 5,
+   "wilayah": "Raudhah",
+   "hotel": 18,
+   "kapasitas": 20863,
+   "kode": "501–518",
+   "kantor": {
+    "kode": 502,
+    "nama": "Safwat Alsharooq"
+   },
+   "embarkasi": "SOC (kloter 44)",
+   "terminal": "syib-amir",
+   "kabah_km": {
+    "rata": 2.51,
+    "min": 2.28,
+    "maks": 2.72
+   },
+   "poskes": {
+    "kode": [
+     502,
+     506,
+     512,
+     516
+    ],
+    "maks_m": 196
+   },
+   "rs": {
+    "nama": "King Faisal",
+    "km": 0.65
+   },
+   "kkhi_km": 5.62,
+   "jamarat_km": 2.65,
+   "mina_km": 5.12,
+   "muzdalifah_km": 8.42,
+   "arafah_km": 15.27,
+   "tetangga": {
+    "sektor": 4,
+    "km": 0.39
+   },
+   "jalan_kaki_kabah_km": 3.35
+  },
+  {
+   "id": 6,
+   "wilayah": "Jarwal",
+   "hotel": 13,
+   "kapasitas": 20420,
+   "kode": "601–613",
+   "kantor": {
+    "kode": 601,
+    "nama": "Burj Al Wahda Almutamayiz"
+   },
+   "kantor_catatan": "Infografik bus menandai 605 (Abraj Almisk) sebagai kantor sektor; perlu dicek.",
+   "embarkasi": "BTJ (dan 4 embarkasi lain yang belum diketahui)",
+   "terminal": "jabal-kabah",
+   "kabah_km": {
+    "rata": 2.06,
+    "min": 2.01,
+    "maks": 2.17
+   },
+   "poskes": {
+    "kode": [
+     601,
+     602,
+     605,
+     611
+    ],
+    "maks_m": 148
+   },
+   "rs": {
+    "nama": "King Abdulaziz",
+    "km": 1.65
+   },
+   "kkhi_km": 8.08,
+   "jamarat_km": 6.58,
+   "mina_km": 9.12,
+   "muzdalifah_km": 11.98,
+   "arafah_km": 18.87,
+   "tetangga": {
+    "sektor": 7,
+    "km": 2.79
+   },
+   "jalan_kaki_kabah_km": 2.61
+  },
+  {
+   "id": 7,
+   "wilayah": "Misfalah",
+   "hotel": 17,
+   "kapasitas": 21251,
+   "kode": "701–717",
+   "kantor": {
+    "kode": 710,
+    "nama": "Lulua Almashaeir"
+   },
+   "embarkasi": "YIA, JKG",
+   "terminal": "ajyad",
+   "kabah_km": {
+    "rata": 2.19,
+    "min": 2.0,
+    "maks": 2.38
+   },
+   "poskes": {
+    "kode": [
+     701,
+     705,
+     710,
+     714
+    ],
+    "maks_m": 155
+   },
+   "rs": {
+    "nama": "Ajyad Emergency",
+    "km": 1.92
+   },
+   "kkhi_km": 5.95,
+   "jamarat_km": 5.73,
+   "mina_km": 8.06,
+   "muzdalifah_km": 10.28,
+   "arafah_km": 17.03,
+   "tetangga": {
+    "sektor": 8,
+    "km": 0.28
+   },
+   "jalan_kaki_kabah_km": 2.46
+  },
+  {
+   "id": 8,
+   "wilayah": "Misfalah",
+   "hotel": 13,
+   "kapasitas": 19780,
+   "kode": "801–813",
+   "kantor": {
+    "kode": 811,
+    "nama": "Al Jabri"
+   },
+   "embarkasi": "belum ditemukan",
+   "terminal": "ajyad",
+   "kabah_km": {
+    "rata": 2.42,
+    "min": 1.97,
+    "maks": 2.71
+   },
+   "poskes": {
+    "kode": [
+     801,
+     805,
+     808,
+     811
+    ],
+    "maks_m": 165
+   },
+   "rs": {
+    "nama": "Ajyad Emergency",
+    "km": 2.16
+   },
+   "kkhi_km": 6.13,
+   "jamarat_km": 6.0,
+   "mina_km": 8.32,
+   "muzdalifah_km": 10.5,
+   "arafah_km": 17.22,
+   "tetangga": {
+    "sektor": 7,
+    "km": 0.28
+   },
+   "jalan_kaki_kabah_km": 2.8
+  },
+  {
+   "id": 9,
+   "wilayah": "Misfalah",
+   "hotel": 19,
+   "kapasitas": 21239,
+   "kode": "901–919",
+   "kantor": {
+    "kode": 909,
+    "nama": "Durrat Rahaf"
+   },
+   "embarkasi": "SOC (kloter 75, kesaksian)",
+   "terminal": "ajyad",
+   "kabah_km": {
+    "rata": 2.47,
+    "min": 2.41,
+    "maks": 2.68
+   },
+   "poskes": {
+    "kode": [
+     902,
+     906,
+     907,
+     909,
+     914
+    ],
+    "maks_m": 250
+   },
+   "rs": {
+    "nama": "Ajyad Emergency",
+    "km": 2.18
+   },
+   "kkhi_km": 5.72,
+   "jamarat_km": 5.73,
+   "mina_km": 8.0,
+   "muzdalifah_km": 10.11,
+   "arafah_km": 16.83,
+   "tetangga": {
+    "sektor": 7,
+    "km": 0.37
+   },
+   "jalan_kaki_kabah_km": 3.17
+  },
+  {
+   "id": 10,
+   "wilayah": "Aziziyah",
+   "hotel": 1,
+   "catatan_hotel": "1 kompleks, 10 menara (Hidaya Towers)",
+   "kapasitas": 21380,
+   "kode": "1001",
+   "kantor": {
+    "kode": 1001,
+    "nama": "Hidaya Tower"
+   },
+   "embarkasi": "JKB, PDG, BDJ",
+   "terminal": "jabal-kabah",
+   "kabah_km": {
+    "rata": 6.45,
+    "min": 6.45,
+    "maks": 6.45
+   },
+   "kabah_catatan": "Garis lurus 6,45 km. Sumber berita menyebut ±8,8 km, ada juga yang menyebut 5–7 km.",
+   "poskes": {
+    "kode": [
+     1001
+    ],
+    "maks_m": 0
+   },
+   "rs": {
+    "nama": "King Abdullah Medical City",
+    "km": 0.95
+   },
+   "kkhi_km": 0.5,
+   "jamarat_km": 3.64,
+   "mina_km": 3.63,
+   "muzdalifah_km": 4.07,
+   "arafah_km": 10.67,
+   "tetangga": {
+    "sektor": 3,
+    "km": 5.09
+   },
+   "jalan_kaki_kabah_km": 8.29
+  }
+ ],
+ "terminal": [
+  {
+   "id": "syib-amir",
+   "nama": "Syib Amir",
+   "warna": "bl",
+   "wilayah": "Syisyah dan Raudhah (sektor 1–5)",
+   "lat": 21.42897,
+   "lon": 39.83055,
+   "kabah_km": 0.85,
+   "status": "perkiraan"
+  },
+  {
+   "id": "jabal-kabah",
+   "nama": "Jabal Ka'bah",
+   "warna": "or",
+   "wilayah": "Jarwal (sektor 6) dan Aziziyah (sektor 10)",
+   "lat": 21.43063,
+   "lon": 39.81697,
+   "kabah_km": 1.32,
+   "status": "perkiraan"
+  },
+  {
+   "id": "ajyad",
+   "nama": "Ajyad",
+   "warna": "gr",
+   "wilayah": "Misfalah (sektor 7–9)",
+   "lat": 21.416,
+   "lon": 39.8274,
+   "kabah_km": 0.73,
+   "status": "perkiraan"
+  }
+ ],
+ "rute": [
+  {
+   "no": 1,
+   "terminal": "syib-amir",
+   "hotel": [
+    [
+     417,
+     423
+    ],
+    [
+     517,
+     518
+    ]
+   ],
+   "kantor": null,
+   "jalan_km": 4.1
+  },
+  {
+   "no": 2,
+   "terminal": "syib-amir",
+   "hotel": [
+    [
+     301,
+     305
+    ]
+   ],
+   "kantor": null,
+   "jalan_km": 3.1
+  },
+  {
+   "no": 3,
+   "terminal": "syib-amir",
+   "hotel": [
+    [
+     210,
+     214
+    ],
+    [
+     306,
+     319
+    ]
+   ],
+   "kantor": 308,
+   "jalan_km": 3.5
+  },
+  {
+   "no": 4,
+   "terminal": "syib-amir",
+   "hotel": [
+    [
+     215,
+     222
+    ]
+   ],
+   "kantor": null,
+   "jalan_km": 3.3
+  },
+  {
+   "no": 5,
+   "terminal": "syib-amir",
+   "hotel": [
+    [
+     123,
+     132
+    ]
+   ],
+   "kantor": null,
+   "jalan_km": 4.2
+  },
+  {
+   "no": 6,
+   "terminal": "syib-amir",
+   "hotel": [
+    [
+     201,
+     209
+    ]
+   ],
+   "kantor": 206,
+   "jalan_km": 4.3
+  },
+  {
+   "no": 7,
+   "terminal": "syib-amir",
+   "hotel": [
+    [
+     101,
+     113
+    ],
+    [
+     116,
+     122
+    ]
+   ],
+   "kantor": 121,
+   "jalan_km": 4.7
+  },
+  {
+   "no": 8,
+   "terminal": "syib-amir",
+   "hotel": [
+    [
+     114,
+     115
+    ]
+   ],
+   "kantor": null,
+   "jalan_km": 4.8
+  },
+  {
+   "no": 9,
+   "terminal": "syib-amir",
+   "hotel": [
+    [
+     512,
+     516
+    ]
+   ],
+   "kantor": null,
+   "jalan_km": 2.3
+  },
+  {
+   "no": 10,
+   "terminal": "syib-amir",
+   "hotel": [
+    [
+     401,
+     416
+    ]
+   ],
+   "kantor": 406,
+   "jalan_km": 3.4
+  },
+  {
+   "no": 11,
+   "terminal": "syib-amir",
+   "hotel": [
+    [
+     501,
+     511
+    ]
+   ],
+   "kantor": 502,
+   "jalan_km": 2.5
+  },
+  {
+   "no": 12,
+   "terminal": "jabal-kabah",
+   "hotel": [
+    [
+     601,
+     603
+    ]
+   ],
+   "kantor": null,
+   "jalan_km": 1.7
+  },
+  {
+   "no": 13,
+   "terminal": "jabal-kabah",
+   "hotel": [
+    [
+     604,
+     613
+    ]
+   ],
+   "kantor": 605,
+   "jalan_km": 3.2
+  },
+  {
+   "no": 14,
+   "terminal": "jabal-kabah",
+   "hotel": [
+    [
+     1001,
+     1001
+    ]
+   ],
+   "blok": "Hidaya blok A/C",
+   "kantor": 1001,
+   "jalan_km": 9.4
+  },
+  {
+   "no": 15,
+   "terminal": "jabal-kabah",
+   "hotel": [
+    [
+     1001,
+     1001
+    ]
+   ],
+   "blok": "Hidaya blok S/D",
+   "kantor": null,
+   "jalan_km": 9.4
+  },
+  {
+   "no": 16,
+   "terminal": "ajyad",
+   "hotel": [
+    [
+     901,
+     907
+    ]
+   ],
+   "kantor": null,
+   "jalan_km": 2.8
+  },
+  {
+   "no": 17,
+   "terminal": "ajyad",
+   "hotel": [
+    [
+     707,
+     708
+    ],
+    [
+     711,
+     717
+    ]
+   ],
+   "kantor": null,
+   "jalan_km": 2.4
+  },
+  {
+   "no": 18,
+   "terminal": "ajyad",
+   "hotel": [
+    [
+     701,
+     706
+    ],
+    [
+     709,
+     710
+    ],
+    [
+     801,
+     806
+    ]
+   ],
+   "kantor": 710,
+   "jalan_km": 2.3
+  },
+  {
+   "no": 19,
+   "terminal": "ajyad",
+   "hotel": [
+    [
+     807,
+     812
+    ]
+   ],
+   "kantor": 811,
+   "jalan_km": 3.9
+  },
+  {
+   "no": 20,
+   "terminal": "ajyad",
+   "hotel": [
+    [
+     908,
+     916
+    ],
+    [
+     919,
+     919
+    ]
+   ],
+   "kantor": 909,
+   "jalan_km": 3.4
+  },
+  {
+   "no": 21,
+   "terminal": "ajyad",
+   "hotel": [
+    [
+     813,
+     813
+    ],
+    [
+     917,
+     918
+    ]
+   ],
+   "kantor": null,
+   "jalan_km": 3.0
+  }
+ ],
+ "bus": {
+  "ringkas": "21 rute, 3 terminal, gratis, 24 jam (musim 2026).",
+  "sumber_rute": "Infografik \"Terminal Bus Shalawat 1447/2026\" (pembuat belum diketahui), dicocokkan dengan 177 hotel.",
+  "catatan_garis": "Garis di peta lurus dari titik tengah hotel ke terminal, hanya skema. Jarak jalan dihitung lewat OSRM dari data OpenStreetMap dan bersifat ilustratif. Jalur resmi diatur PPIH.",
+  "fakta": [
+   {
+    "t": "11.990 trip selama operasional 2026",
+    "sumber": "Kemenhaj via NU Online dan Bisnis",
+    "status": "data"
+   },
+   {
+    "t": "52 bus khusus disabilitas dengan suspensi hidrolik",
+    "sumber": "NU Online, 27 Apr 2026",
+    "status": "data"
+   },
+   {
+    "t": "Konsorsium 6 operator; 458 unit aktif setelah Armuzna",
+    "sumber": "beritajatim",
+    "status": "data"
+   },
+   {
+    "t": "Halte rata-rata kurang dari 100 m dari hotel; jumlah halte 74 (beritajatim) atau 79 (Tirto)",
+    "sumber": "beritajatim, Tirto",
+    "status": "perkiraan"
+   },
+   {
+    "t": "Terminal Ajyad memakai buka-tutup gerbang per bus agar tidak menumpuk",
+    "sumber": "Metro TV, 11 Mei 2026",
+    "status": "data"
+   },
+   {
+    "t": "Kartu rute memuat nomor dan warna rute yang sama dengan stiker bus; petugas halte siaga 24 jam",
+    "sumber": "pemberitaan 2026",
+    "status": "data"
+   }
   ],
-  "rencana_2027_info": "Per 30 November–4 Desember 2026. Hotel, sektor, rute bus, dan markas tenda 2027 belum diumumkan.",
-  "pembaruan_lapangan": [],
-  "perlu_dicek": [
-    "Koordinat Mina, Muzdalifah, dan Arafah di peta Armuzna hanya skematik. Ruas Muzdalifah–Mina ±5 km paling lemah.",
-    "Titik terminal bus adalah perkiraan dari Google Maps; gerbang turun bisa berbeda.",
-    "Jam pergerakan harian Armuzna 1448 H belum dimasukkan.",
-    "Alokasi tenda Arafah per markas belum ditemukan.",
-    "Jumlah halte bus (74 atau 79) dan jumlah hotel Madinah (100 atau 118) berbeda antarsumber.",
-    "Jarak Aziziyah: garis lurus 6,45 km; berita menyebut ±8,8 km atau 5–7 km.",
-    "Embarkasi per sektor berasal dari laporan kloter di media, bukan SK penempatan.",
-    "Pembuat infografik Terminal Bus Shalawat 1447/2026 belum diketahui.",
-    "Kantor sektor 6: data sektor menyebut 601, infografik bus menandai 605."
-  ],
-  "sumber": [
-    { "nama": "My Maps \"Kesehatan Haji 2026\"", "isi": "Koordinat, kapasitas, dan pos kesehatan 177 hotel Makkah" },
-    { "nama": "Infografik \"Terminal Bus Shalawat 1447/2026\"", "isi": "21 rute dan 3 terminal" },
-    { "nama": "Kemenhaj/PPIH via Antara, Kompas, JawaPos, TIMES Indonesia, Kontan, beritajatim, kumparan", "isi": "Sektor, wilayah, jarak, Mina, rencana 2027" },
-    { "nama": "NU Online, Bisnis, Tirto, Metro TV, beritajatim", "isi": "Operasional bus shalawat 2026" },
-    { "nama": "Kemenag/PPIH, Kemenhaj, NU Online, detikHikmah, Metro TV", "isi": "Alur dan jarak Armuzna" },
-    { "nama": "OpenStreetMap (OSRM)", "isi": "Jarak jalan ilustratif hotel ke terminal" }
-  ],
-  "changelog": [
-    { "versi": "0.1.1", "tanggal": "2026-12-15", "isi": "Dipindahkan ke repositori panduan-ibadah (folder peta-haji/); petunjuk memperbarui disesuaikan. Data tidak berubah." },
-    { "versi": "0.1.0", "tanggal": "2026-12-15", "isi": "Versi pertama: peta Makkah (177 hotel, 10 sektor), Armuzna 8–14 Dzulhijjah dan detail Mina, Madinah, serta Bus Shalawat (21 rute) dari data musim 2026." }
+  "jeda_armuzna": {
+   "berhenti": "22 Mei 2026, 18.00 WAS (5 Dzulhijjah)",
+   "beroperasi_lagi": "31 Mei 2026, 01.00 WAS (14 Dzulhijjah)",
+   "pembanding": "2025: berhenti 1–10 Juni",
+   "status": "data"
+  },
+  "bekal_2027": [
+   "Siapkan sekitar 9 hari tanpa bus menjelang Armuzna: hemat tenaga, perbanyak ibadah di hotel. Jadwal 2027 mengikuti pengumuman PPIH.",
+   "Hindari jam padat tepat setelah shalat: tunggu 30–60 menit, baru antre.",
+   "Cegah salah naik bus: cocokkan nomor dan warna di kartu rute dengan stiker bus; tunjukkan kartu ke petugas halte bila bingung.",
+   "Lansia dan pasien jantung: pilih jam sepi, bawa air, jangan berdesakan. Nyeri dada, sesak berat, atau pingsan: segera panggil petugas."
   ]
+ },
+ "armuzna": {
+  "titik": [
+   {
+    "id": "MK",
+    "nama": "Makkah",
+    "sub": "Masjidil Haram",
+    "lat": 21.4225,
+    "lon": 39.8262
+   },
+   {
+    "id": "MN",
+    "nama": "Mina",
+    "sub": "tenda Misi Haji Indonesia",
+    "lat": 21.41852,
+    "lon": 39.89453
+   },
+   {
+    "id": "JM",
+    "nama": "Jamarat",
+    "sub": "lontar jumrah",
+    "lat": 21.42189,
+    "lon": 39.8702,
+    "kecil": true
+   },
+   {
+    "id": "MZ",
+    "nama": "Muzdalifah",
+    "sub": "area mabit",
+    "lat": 21.3932,
+    "lon": 39.91681
+   },
+   {
+    "id": "AR",
+    "nama": "Arafah",
+    "sub": "tenda Indonesia",
+    "lat": 21.36974,
+    "lon": 39.97844
+   }
+  ],
+  "titik_status": "data",
+  "ruas": [
+   {
+    "id": "MK-MN",
+    "dari": "MK",
+    "ke": "MN",
+    "km": "±8 km",
+    "status": "perkiraan",
+    "km_lurus": 7.1,
+    "km_osrm": 10.5,
+    "garis": [
+     [
+      21.4225,
+      39.8262
+     ],
+     [
+      21.42113,
+      39.82801
+     ],
+     [
+      21.42163,
+      39.82856
+     ],
+     [
+      21.42139,
+      39.82995
+     ],
+     [
+      21.42191,
+      39.8293
+     ],
+     [
+      21.4224,
+      39.82946
+     ],
+     [
+      21.42173,
+      39.83034
+     ],
+     [
+      21.42171,
+      39.83093
+     ],
+     [
+      21.4221,
+      39.83127
+     ],
+     [
+      21.42206,
+      39.83203
+     ],
+     [
+      21.42227,
+      39.83225
+     ],
+     [
+      21.42255,
+      39.83206
+     ],
+     [
+      21.42272,
+      39.83221
+     ],
+     [
+      21.42236,
+      39.83275
+     ],
+     [
+      21.42195,
+      39.83298
+     ],
+     [
+      21.42103,
+      39.83293
+     ],
+     [
+      21.4205,
+      39.83256
+     ],
+     [
+      21.42054,
+      39.83237
+     ],
+     [
+      21.42117,
+      39.83218
+     ],
+     [
+      21.42255,
+      39.83351
+     ],
+     [
+      21.42264,
+      39.8339
+     ],
+     [
+      21.42135,
+      39.8439
+     ],
+     [
+      21.42113,
+      39.8514
+     ],
+     [
+      21.42155,
+      39.85458
+     ],
+     [
+      21.42328,
+      39.86138
+     ],
+     [
+      21.42341,
+      39.86251
+     ],
+     [
+      21.4233,
+      39.86358
+     ],
+     [
+      21.42261,
+      39.86543
+     ],
+     [
+      21.41695,
+      39.87401
+     ],
+     [
+      21.41614,
+      39.8748
+     ],
+     [
+      21.41487,
+      39.87566
+     ],
+     [
+      21.41252,
+      39.87901
+     ],
+     [
+      21.412,
+      39.88035
+     ],
+     [
+      21.41143,
+      39.88117
+     ],
+     [
+      21.41192,
+      39.88147
+     ],
+     [
+      21.41271,
+      39.88244
+     ],
+     [
+      21.41328,
+      39.88146
+     ],
+     [
+      21.41367,
+      39.88117
+     ],
+     [
+      21.41451,
+      39.88117
+     ],
+     [
+      21.42013,
+      39.88418
+     ],
+     [
+      21.42119,
+      39.8853
+     ],
+     [
+      21.42714,
+      39.8937
+     ],
+     [
+      21.42694,
+      39.89368
+     ],
+     [
+      21.42682,
+      39.89461
+     ],
+     [
+      21.42628,
+      39.89495
+     ],
+     [
+      21.42497,
+      39.89477
+     ],
+     [
+      21.42404,
+      39.89516
+     ],
+     [
+      21.42047,
+      39.89562
+     ],
+     [
+      21.41865,
+      39.89574
+     ],
+     [
+      21.41836,
+      39.89478
+     ],
+     [
+      21.41858,
+      39.8947
+     ],
+     [
+      21.41852,
+      39.89453
+     ]
+    ],
+    "garis_status": "perkiraan"
+   },
+   {
+    "id": "MK-AR",
+    "dari": "MK",
+    "ke": "AR",
+    "km": "±20 km",
+    "status": "perkiraan",
+    "km_lurus": 16.8,
+    "km_osrm": 23.0,
+    "garis": [
+     [
+      21.4225,
+      39.8262
+     ],
+     [
+      21.42113,
+      39.82801
+     ],
+     [
+      21.42163,
+      39.82856
+     ],
+     [
+      21.42139,
+      39.82995
+     ],
+     [
+      21.42191,
+      39.8293
+     ],
+     [
+      21.4224,
+      39.82946
+     ],
+     [
+      21.42173,
+      39.83034
+     ],
+     [
+      21.42171,
+      39.83093
+     ],
+     [
+      21.4221,
+      39.83127
+     ],
+     [
+      21.42206,
+      39.83203
+     ],
+     [
+      21.42227,
+      39.83225
+     ],
+     [
+      21.42255,
+      39.83206
+     ],
+     [
+      21.42272,
+      39.83221
+     ],
+     [
+      21.42236,
+      39.83275
+     ],
+     [
+      21.42195,
+      39.83298
+     ],
+     [
+      21.42103,
+      39.83293
+     ],
+     [
+      21.4205,
+      39.83256
+     ],
+     [
+      21.42054,
+      39.83237
+     ],
+     [
+      21.42117,
+      39.83218
+     ],
+     [
+      21.42255,
+      39.83351
+     ],
+     [
+      21.42264,
+      39.8339
+     ],
+     [
+      21.42135,
+      39.8439
+     ],
+     [
+      21.42113,
+      39.8514
+     ],
+     [
+      21.42155,
+      39.85458
+     ],
+     [
+      21.42328,
+      39.86138
+     ],
+     [
+      21.42341,
+      39.86251
+     ],
+     [
+      21.4233,
+      39.86358
+     ],
+     [
+      21.42261,
+      39.86543
+     ],
+     [
+      21.41695,
+      39.87401
+     ],
+     [
+      21.41614,
+      39.8748
+     ],
+     [
+      21.41487,
+      39.87566
+     ],
+     [
+      21.41252,
+      39.87901
+     ],
+     [
+      21.412,
+      39.88035
+     ],
+     [
+      21.41143,
+      39.88117
+     ],
+     [
+      21.41192,
+      39.88147
+     ],
+     [
+      21.41271,
+      39.88244
+     ],
+     [
+      21.41328,
+      39.88146
+     ],
+     [
+      21.41367,
+      39.88117
+     ],
+     [
+      21.41414,
+      39.88111
+     ],
+     [
+      21.41451,
+      39.88117
+     ],
+     [
+      21.41711,
+      39.8826
+     ],
+     [
+      21.4177,
+      39.88305
+     ],
+     [
+      21.41818,
+      39.88386
+     ],
+     [
+      21.41815,
+      39.88549
+     ],
+     [
+      21.41749,
+      39.88688
+     ],
+     [
+      21.41561,
+      39.88881
+     ],
+     [
+      21.41529,
+      39.88959
+     ],
+     [
+      21.41518,
+      39.89065
+     ],
+     [
+      21.41265,
+      39.89542
+     ],
+     [
+      21.41239,
+      39.89707
+     ],
+     [
+      21.41266,
+      39.89948
+     ],
+     [
+      21.41256,
+      39.90063
+     ],
+     [
+      21.41202,
+      39.90205
+     ],
+     [
+      21.41132,
+      39.90309
+     ],
+     [
+      21.4043,
+      39.90994
+     ],
+     [
+      21.4033,
+      39.91068
+     ],
+     [
+      21.40264,
+      39.91092
+     ],
+     [
+      21.4023,
+      39.91165
+     ],
+     [
+      21.3996,
+      39.91338
+     ],
+     [
+      21.3975,
+      39.91317
+     ],
+     [
+      21.39633,
+      39.91359
+     ],
+     [
+      21.39111,
+      39.91829
+     ],
+     [
+      21.3905,
+      39.91911
+     ],
+     [
+      21.38919,
+      39.92371
+     ],
+     [
+      21.38898,
+      39.92498
+     ],
+     [
+      21.38899,
+      39.92717
+     ],
+     [
+      21.38995,
+      39.93147
+     ],
+     [
+      21.39012,
+      39.93472
+     ],
+     [
+      21.3897,
+      39.93623
+     ],
+     [
+      21.3893,
+      39.93688
+     ],
+     [
+      21.38825,
+      39.93781
+     ],
+     [
+      21.38631,
+      39.93889
+     ],
+     [
+      21.38183,
+      39.94107
+     ],
+     [
+      21.37167,
+      39.94552
+     ],
+     [
+      21.37058,
+      39.94653
+     ],
+     [
+      21.37019,
+      39.94756
+     ],
+     [
+      21.37011,
+      39.94831
+     ],
+     [
+      21.37099,
+      39.95412
+     ],
+     [
+      21.37101,
+      39.95675
+     ],
+     [
+      21.37058,
+      39.95863
+     ],
+     [
+      21.36756,
+      39.96714
+     ],
+     [
+      21.36739,
+      39.96884
+     ],
+     [
+      21.36777,
+      39.97025
+     ],
+     [
+      21.36887,
+      39.9717
+     ],
+     [
+      21.37512,
+      39.97531
+     ],
+     [
+      21.37634,
+      39.97669
+     ],
+     [
+      21.37678,
+      39.97832
+     ],
+     [
+      21.3767,
+      39.9801
+     ],
+     [
+      21.37635,
+      39.98065
+     ],
+     [
+      21.37537,
+      39.98123
+     ],
+     [
+      21.37538,
+      39.98157
+     ],
+     [
+      21.37576,
+      39.98199
+     ],
+     [
+      21.37583,
+      39.98236
+     ],
+     [
+      21.37451,
+      39.98465
+     ],
+     [
+      21.36819,
+      39.98034
+     ],
+     [
+      21.36944,
+      39.97823
+     ],
+     [
+      21.36974,
+      39.97844
+     ]
+    ],
+    "garis_status": "perkiraan"
+   },
+   {
+    "id": "AR-MZ",
+    "dari": "AR",
+    "ke": "MZ",
+    "km": "±7 km",
+    "status": "perkiraan",
+    "km_lurus": 6.9,
+    "km_osrm": 10.0,
+    "garis": [
+     [
+      21.36974,
+      39.97844
+     ],
+     [
+      21.36944,
+      39.97823
+     ],
+     [
+      21.36963,
+      39.97798
+     ],
+     [
+      21.37047,
+      39.97782
+     ],
+     [
+      21.37414,
+      39.98038
+     ],
+     [
+      21.37561,
+      39.98179
+     ],
+     [
+      21.37595,
+      39.98182
+     ],
+     [
+      21.37639,
+      39.98156
+     ],
+     [
+      21.37675,
+      39.98043
+     ],
+     [
+      21.37689,
+      39.97865
+     ],
+     [
+      21.3767,
+      39.9774
+     ],
+     [
+      21.37613,
+      39.97621
+     ],
+     [
+      21.37477,
+      39.97499
+     ],
+     [
+      21.36894,
+      39.97164
+     ],
+     [
+      21.36788,
+      39.97027
+     ],
+     [
+      21.36751,
+      39.96899
+     ],
+     [
+      21.3676,
+      39.96732
+     ],
+     [
+      21.37076,
+      39.95833
+     ],
+     [
+      21.3711,
+      39.95679
+     ],
+     [
+      21.37118,
+      39.95477
+     ],
+     [
+      21.37026,
+      39.94822
+     ],
+     [
+      21.37045,
+      39.94704
+     ],
+     [
+      21.371,
+      39.94617
+     ],
+     [
+      21.37172,
+      39.94561
+     ],
+     [
+      21.37518,
+      39.94416
+     ],
+     [
+      21.37638,
+      39.94405
+     ],
+     [
+      21.37865,
+      39.94461
+     ],
+     [
+      21.38015,
+      39.94441
+     ],
+     [
+      21.38832,
+      39.9408
+     ],
+     [
+      21.38956,
+      39.93965
+     ],
+     [
+      21.39013,
+      39.93848
+     ],
+     [
+      21.39029,
+      39.93716
+     ],
+     [
+      21.39002,
+      39.93137
+     ],
+     [
+      21.38906,
+      39.92699
+     ],
+     [
+      21.38914,
+      39.92435
+     ],
+     [
+      21.39056,
+      39.91915
+     ],
+     [
+      21.39113,
+      39.91839
+     ],
+     [
+      21.39252,
+      39.91716
+     ],
+     [
+      21.3931,
+      39.91667
+     ],
+     [
+      21.3932,
+      39.91681
+     ]
+    ],
+    "garis_status": "perkiraan"
+   },
+   {
+    "id": "MZ-MN",
+    "dari": "MZ",
+    "ke": "MN",
+    "km": "±5 km",
+    "status": "perkiraan",
+    "catatan": "Angka paling lemah: perkiraan penulis dari selisih jarak dan koordinat. Cek ke peta PPIH.",
+    "km_lurus": 3.6,
+    "km_osrm": 4.9,
+    "garis": [
+     [
+      21.3932,
+      39.91681
+     ],
+     [
+      21.3931,
+      39.91667
+     ],
+     [
+      21.39611,
+      39.91386
+     ],
+     [
+      21.39747,
+      39.91326
+     ],
+     [
+      21.3981,
+      39.91334
+     ],
+     [
+      21.39872,
+      39.91389
+     ],
+     [
+      21.39904,
+      39.91373
+     ],
+     [
+      21.39945,
+      39.91432
+     ],
+     [
+      21.39931,
+      39.9145
+     ],
+     [
+      21.4007,
+      39.9153
+     ],
+     [
+      21.40236,
+      39.91515
+     ],
+     [
+      21.4046,
+      39.9158
+     ],
+     [
+      21.40578,
+      39.91544
+     ],
+     [
+      21.40653,
+      39.91452
+     ],
+     [
+      21.40718,
+      39.91228
+     ],
+     [
+      21.40752,
+      39.91173
+     ],
+     [
+      21.40886,
+      39.91097
+     ],
+     [
+      21.40931,
+      39.91116
+     ],
+     [
+      21.40936,
+      39.91168
+     ],
+     [
+      21.40916,
+      39.91191
+     ],
+     [
+      21.40884,
+      39.91193
+     ],
+     [
+      21.40849,
+      39.91152
+     ],
+     [
+      21.40782,
+      39.90877
+     ],
+     [
+      21.40771,
+      39.90725
+     ],
+     [
+      21.40754,
+      39.90695
+     ],
+     [
+      21.41142,
+      39.90318
+     ],
+     [
+      21.41245,
+      39.9016
+     ],
+     [
+      21.41266,
+      39.9008
+     ],
+     [
+      21.41316,
+      39.90097
+     ],
+     [
+      21.41338,
+      39.90082
+     ],
+     [
+      21.41488,
+      39.89891
+     ],
+     [
+      21.41685,
+      39.89781
+     ],
+     [
+      21.41733,
+      39.89734
+     ],
+     [
+      21.41816,
+      39.89597
+     ],
+     [
+      21.41865,
+      39.89574
+     ],
+     [
+      21.41836,
+      39.89478
+     ],
+     [
+      21.41858,
+      39.8947
+     ],
+     [
+      21.41852,
+      39.89453
+     ]
+    ],
+    "garis_status": "perkiraan"
+   }
+  ],
+  "hari": [
+   {
+    "id": "d8",
+    "tgl": "8",
+    "judul": "Tarwiyah",
+    "sub": "Menuju Arafah",
+    "aktif": [
+     "MK",
+     "AR"
+    ],
+    "rute": [
+     "MK-AR"
+    ],
+    "info": [
+     {
+      "t": "Naik bus ±20 km dari Makkah ke Arafah"
+     },
+     {
+      "t": "Yang mengerjakan sunnah tarwiyah bermalam di Mina dulu",
+      "n": "mut"
+     }
+    ]
+   },
+   {
+    "id": "d9",
+    "tgl": "9",
+    "judul": "Wukuf",
+    "sub": "Rukun haji di Arafah",
+    "aktif": [
+     "AR"
+    ],
+    "rute": [],
+    "info": [
+     {
+      "t": "Puncak haji: wukuf"
+     },
+     {
+      "t": "Tubuh banyak diam; beban utamanya panas",
+      "n": "or"
+     },
+     {
+      "t": "Minum sesuai anjuran dokter",
+      "n": "gr"
+     }
+    ]
+   },
+   {
+    "id": "d9m",
+    "tgl": "9 malam",
+    "judul": "Muzdalifah",
+    "sub": "Setelah magrib",
+    "aktif": [
+     "MZ"
+    ],
+    "rute": [
+     "AR-MZ"
+    ],
+    "info": [
+     {
+      "t": "±7 km ke Muzdalifah untuk mabit"
+     },
+     {
+      "t": "Murur: lansia dan risiko tinggi melintas tanpa turun",
+      "n": "gr"
+     },
+     {
+      "t": "Rujukan: QS Al-Baqarah 198",
+      "n": "mut"
+     }
+    ]
+   },
+   {
+    "id": "d10",
+    "tgl": "10",
+    "judul": "Iduladha",
+    "sub": "Mina, lontar Aqabah",
+    "aktif": [
+     "MN",
+     "JM"
+    ],
+    "rute": [
+     "MZ-MN"
+    ],
+    "info": [
+     {
+      "t": "±5 km ke Mina"
+     },
+     {
+      "t": "Lontar jumrah Aqabah, lalu tahalul"
+     },
+     {
+      "t": "Thawaf ifadah boleh menyusul",
+      "n": "mut"
+     }
+    ]
+   },
+   {
+    "id": "d11",
+    "tgl": "11–12",
+    "judul": "Tasyrik",
+    "sub": "Lontar tiga jumrah",
+    "aktif": [
+     "MN",
+     "JM"
+    ],
+    "rute": [],
+    "info": [
+     {
+      "t": "Pergi-pulang tenda–Jamarat ±4,5–9 km sehari, jalan kaki",
+      "n": "or"
+     },
+     {
+      "t": "Bergantung lokasi tenda",
+      "n": "mut"
+     }
+    ]
+   },
+   {
+    "id": "d12",
+    "tgl": "12–13",
+    "judul": "Nafar",
+    "sub": "Kembali ke Makkah",
+    "aktif": [
+     "MN",
+     "MK"
+    ],
+    "rute": [
+     "MK-MN"
+    ],
+    "balik": [
+     "MK-MN"
+    ],
+    "info": [
+     {
+      "t": "12 Dzulhijjah: nafar awal, keluar Mina sebelum magrib"
+     },
+     {
+      "t": "13 Dzulhijjah: nafar tsani, lontar lalu kembali"
+     },
+     {
+      "t": "Rujukan: QS Al-Baqarah 203",
+      "n": "mut"
+     }
+    ]
+   },
+   {
+    "id": "d14",
+    "tgl": "14",
+    "judul": "Di Makkah",
+    "sub": "Armuzna selesai",
+    "aktif": [
+     "MK"
+    ],
+    "rute": [],
+    "info": [
+     {
+      "t": "Istirahat, pulihkan tenaga",
+      "n": "gr"
+     },
+     {
+      "t": "Thawaf ifadah (bila belum): kerjakan dengan tenang"
+     },
+     {
+      "t": "Thawaf wada': saat akan meninggalkan Makkah"
+     }
+    ]
+   }
+  ],
+  "catatan_fiqih": "Hukum murur, tarwiyah, dan badal lontar: ikuti pembimbing ibadah.",
+  "mina": {
+   "zona": [
+    3,
+    5
+   ],
+   "markas": 61,
+   "terowongan": "Muaisim (3 terowongan)",
+   "sekali_jalan_km": "±3–3,5 km (tenda terjauh ke Jamarat)",
+   "pp_km": "±4,5–9 km per hari",
+   "pp_catatan": "PPIH menyebut ±4,5 km; simulasi MCH 7–8 km; video Seri 3 sampai 9 km.",
+   "status": "perkiraan"
+  },
+  "bahaya": {
+   "tanda": [
+    "Nyeri dada",
+    "Sesak",
+    "Berdebar",
+    "Mau pingsan"
+   ],
+   "tindakan": "Berhenti, cari tempat teduh, panggil petugas.",
+   "lontar": "Jangan memaksakan melontar; tanyakan soal badal ke pembimbing."
+  },
+  "sumber": "Kemenag/PPIH, Kemenhaj, NU Online, detikHikmah, Metro TV (2022–2026); koordinat My Maps Kesehatan Haji 2026; garis jalan OSRM (© OpenStreetMap contributors)",
+  "titik_sumber": "Koordinat dari My Maps \"Kesehatan Haji 2026\"; jarak ke 177 hotel cocok dengan angka tersimpan (selisih ≤0,02 km). Garis ruas dari OSRM (© OpenStreetMap contributors): jalan umum tanpa pembatasan musim haji, ilustratif."
+ },
+ "madinah": {
+  "zona": "Markaziyah",
+  "sektor": 5,
+  "jarak": "±50–700 m ke Masjid Nabawi",
+  "wilayah": [
+   {
+    "nama": "Syamaliyah",
+    "arah": "utara"
+   },
+   {
+    "nama": "Gharbiyah",
+    "arah": "barat"
+   },
+   {
+    "nama": "Janubiyah",
+    "arah": "selatan"
+   }
+  ],
+  "bus_shalawat": false,
+  "fakta": [
+   "Semua jemaah reguler menginap di Markaziyah, ring utama sekitar Masjid Nabawi.",
+   "Cukup jalan kaki; tidak ada bus shalawat di Madinah.",
+   "Jumlah hotel Madinah berbeda antarsumber (100 dan 118), sehingga tidak ditulis di sini."
+  ],
+  "sumber": "Daker Madinah musim 2026, via media",
+  "status": "skematik",
+  "titik_status": "perkiraan",
+  "fasilitas_catatan": "Fasilitas kesehatan dari OpenStreetMap, tidak lengkap. Pos kesehatan PPIH di Madinah belum ada koordinatnya. Posisi wilayah Markaziyah pada skema masih digambar, bukan hasil survei."
+ },
+ "rencana_2027": [
+  {
+   "t": "Makkah: prioritas Jarwal, Misfalah, Syisyah, Raudhah; maksimal 30 menit ke Masjidil Haram",
+   "status": "belum_final"
+  },
+  {
+   "t": "Madinah: wajib Markaziyah",
+   "status": "belum_final"
+  },
+  {
+   "t": "Tenda Arafah dan Mina masih dimatangkan",
+   "status": "belum_final"
+  },
+  {
+   "t": "Keberangkatan jemaah dimulai 10 April 2027",
+   "status": "belum_final"
+  }
+ ],
+ "rencana_2027_info": "Per 30 November–4 Desember 2026. Hotel, sektor, rute bus, dan markas tenda 2027 belum diumumkan.",
+ "pembaruan_lapangan": [],
+ "perlu_dicek": [
+  "Garis ruas Armuzna adalah rute jalan OSRM tanpa pembatasan musim haji; jalur bus dan jalan kaki resmi bisa berbeda. Ruas Muzdalifah–Mina ±5 km paling lemah (garis lurus 3,6 km, jalan OSRM lebih jauh).",
+  "Titik terminal bus adalah perkiraan dari Google Maps; gerbang turun bisa berbeda.",
+  "Jam pergerakan harian Armuzna 1448 H belum dimasukkan.",
+  "Alokasi tenda Arafah per markas belum ditemukan.",
+  "Jumlah halte bus (74 atau 79) dan jumlah hotel Madinah (100 atau 118) berbeda antarsumber.",
+  "Jarak Aziziyah: garis lurus 6,45 km; berita menyebut ±8,8 km atau 5–7 km.",
+  "Embarkasi per sektor berasal dari laporan kloter di media, bukan SK penempatan.",
+  "Pembuat infografik Terminal Bus Shalawat 1447/2026 belum diketahui.",
+  "Kantor sektor 6: data sektor menyebut 601, infografik bus menandai 605.",
+  "Koordinat RS Hera dan Saudi German (Makkah) ada di lapisan RSAS My Maps tetapi belum tersimpan; ambil ulang dari My Maps.",
+  "Pos Kesehatan Utama (Markaz 59 Arafah, Markaz 87 Mina), Pos Rute Jamarat 1–10, dan awal terowongan Muaisim belum diambil dari My Maps. Data petugas di Pos Muzdalifah dan Pos MCR memuat identitas pribadi dan tidak boleh dipublikasikan.",
+  "Fasilitas kesehatan Madinah dan Armuzna dari OpenStreetMap: tidak lengkap dan bisa belum mutakhir; KKHI Madinah dan pos kesehatan PPIH belum ada koordinatnya.",
+  "Titik Masjid Nabawi dari OpenStreetMap (titik tengah bangunan)."
+ ],
+ "sumber": [
+  {
+   "nama": "My Maps \"Kesehatan Haji 2026\"",
+   "isi": "Koordinat, kapasitas, dan pos kesehatan 177 hotel Makkah"
+  },
+  {
+   "nama": "Infografik \"Terminal Bus Shalawat 1447/2026\"",
+   "isi": "21 rute dan 3 terminal"
+  },
+  {
+   "nama": "Kemenhaj/PPIH via Antara, Kompas, JawaPos, TIMES Indonesia, Kontan, beritajatim, kumparan",
+   "isi": "Sektor, wilayah, jarak, Mina, rencana 2027"
+  },
+  {
+   "nama": "NU Online, Bisnis, Tirto, Metro TV, beritajatim",
+   "isi": "Operasional bus shalawat 2026"
+  },
+  {
+   "nama": "Kemenag/PPIH, Kemenhaj, NU Online, detikHikmah, Metro TV",
+   "isi": "Alur dan jarak Armuzna"
+  },
+  {
+   "nama": "OpenStreetMap (OSRM)",
+   "isi": "Jarak jalan ilustratif hotel ke terminal"
+  },
+  {
+   "nama": "OpenStreetMap (Nominatim)",
+   "isi": "Fasilitas kesehatan Madinah dan Armuzna, titik Masjid Nabawi (ODbL)"
+  }
+ ],
+ "changelog": [
+  {
+   "versi": "0.1.1",
+   "tanggal": "2026-12-15",
+   "isi": "Dipindahkan ke repositori panduan-ibadah (folder peta-haji/); petunjuk memperbarui disesuaikan. Data tidak berubah."
+  },
+  {
+   "versi": "0.1.0",
+   "tanggal": "2026-12-15",
+   "isi": "Versi pertama: peta Makkah (177 hotel, 10 sektor), Armuzna 8–14 Dzulhijjah dan detail Mina, Madinah, serta Bus Shalawat (21 rute) dari data musim 2026."
+  },
+  {
+   "versi": "0.2.0",
+   "tanggal": "2026-12-15",
+   "isi": "Koordinat asli Armuzna (My Maps) menggantikan titik skematik; garis ruas dari OSRM; fasilitas kesehatan Makkah, Mina, Muzdalifah, Arafah, dan Madinah; titik Masjid Nabawi; pilihan dasar peta Hitam atau OpenStreetMap; ekspor GeoJSON, katalog data-index.json, dan DATA.md untuk project lain."
+  }
+ ]
 }

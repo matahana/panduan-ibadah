@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Peta Haji Indonesia</title>
-<meta name="claude:search" content="Peta interaktif penempatan jemaah haji Indonesia: hotel dan 10 sektor di Makkah, alur Armuzna (Arafah, Muzdalifah, Mina) 8–14 Dzulhijjah, area Markaziyah di Madinah, dan 21 rute bus shalawat. Pengguna memilih sektor, hari, terminal, atau rute untuk melihat jarak, layanan kesehatan terdekat, dan keterangan. Tampilan kartu krem terang dengan peta vektor yang bisa digeser dan diperbesar, mirip peta panduan manasik.">
+<meta name="claude:search" content="Peta interaktif penempatan jemaah haji Indonesia: hotel dan 10 sektor di Makkah, alur Armuzna (Arafah, Muzdalifah, Mina) 8–14 Dzulhijjah pada koordinat asli, fasilitas kesehatan di Makkah, Armuzna, dan Madinah, area Markaziyah di Madinah, dan 21 rute bus shalawat. Dasar peta bisa hitam (tanpa internet) atau OpenStreetMap; data terbuka dalam JSON, CSV, dan GeoJSON. Pengguna memilih sektor, hari, terminal, atau rute untuk melihat jarak, layanan kesehatan terdekat, dan keterangan. Tampilan kartu krem terang dengan peta vektor yang bisa digeser dan diperbesar, mirip peta panduan manasik.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -46,6 +46,14 @@ button{font:inherit;color:inherit}
   <button class="tab" role="tab" data-tab="bus">Bus Shalawat</button>
   <button class="tab" role="tab" data-tab="data">Data</button>
 </nav>
+<div class="bmbar" id="bmbar" role="group" aria-label="Dasar peta">
+  <span class="lab">Dasar peta</span>
+  <button class="seg" data-bm="hitam" aria-pressed="true">Hitam</button>
+  <button class="seg" data-bm="osm" aria-pressed="false">OpenStreetMap</button>
+  <a class="seg" id="gm" target="_blank" rel="noopener">Google Maps ↗</a>
+  <a class="seg" id="gms" target="_blank" rel="noopener">Satelit ↗</a>
+</div>
+<p class="bmnote" id="bmnote">Hitam berjalan tanpa internet. OpenStreetMap butuh internet dan kembali ke hitam bila gagal dimuat. Google dibuka di tab baru pada lokasi yang tampil.</p>
 
 <style>
 .panel{display:none}.panel.on{display:block}
@@ -91,6 +99,31 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.7);opacity:0}}
 .err{border-color:var(--rd)}
+.mapbox{color:var(--ink)}
+.mapbox.bm-hitam{--map:#07070a;--grid:#34343f;--ink:#f2efdf;--mut:#b4b09a;--line:#f2efdf;--card:#1f1e17;--soft:#34321f;--or:#F08A55;--gr:#5CBB7D;--rd:#F27A88;--bl:#72A9F0;--pu:#AE8FE6;--on:#101008;--halo:#f2efdf;--kb:#000;border-color:#5c5944}
+.mapbox.bm-osm{--map:#e9e5d5;--card:#FDFBF2;--ink:#101008;--mut:#4a4838;--line:#101008;--soft:#ddd8c4;--grid:#6f6c58;--or:#D86028;--gr:#1F6B3A;--rd:#C8283A;--bl:#2C6FB7;--pu:#7A4FB5;--on:#fff;--halo:#fff;--kb:#101008}
+.bm-osm .dd{stroke:#fff;stroke-width:1.4px;vector-effect:non-scaling-stroke}
+.bm-osm .dd.pk{stroke:var(--ink);stroke-width:1.8px}
+.bm-hitam .dd{stroke:#07070a;stroke-width:1px;vector-effect:non-scaling-stroke}
+.bm-hitam .dd.pk{stroke:var(--ink);stroke-width:1.6px}
+.bmbar{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center;gap:6px;margin:0 0 4px;padding:2px 0}
+.bmbar::-webkit-scrollbar{display:none}
+.bmbar>*{flex:0 0 auto}
+.bmbar[hidden]{display:none}
+.bmbar .lab{font-size:12px;color:var(--mut);margin-right:2px}
+.seg{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px;font-weight:700;font-size:12.5px;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap;display:inline-block;line-height:1.5}
+.seg[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bmnote{font-size:11.5px;color:var(--mut);margin:0 2px 8px;line-height:1.4}
+.bmnote[hidden]{display:none}
+.attr{position:absolute;right:6px;bottom:4px;font-size:10px;color:#222;background:rgba(255,255,255,.78);padding:0 5px;border-radius:4px;pointer-events:none}
+.attr.dark{color:#b4b09a;background:rgba(0,0,0,.55)}
+.sbar{position:absolute;right:8px;bottom:22px;font-size:10.5px;font-weight:600;color:var(--ink);pointer-events:none;text-align:right;text-shadow:0 0 3px var(--map),0 0 3px var(--map),0 0 3px var(--map)}
+.sbar i{display:block;height:5px;border:1.8px solid var(--ink);border-top:0;margin-top:1px;margin-left:auto}
+.fm{display:inline-block;width:11px;height:11px;border-radius:3px;background:#fff;border:1.6px solid #C8283A;position:relative;flex:0 0 auto}
+.fm::before,.fm::after{content:"";position:absolute;background:#C8283A;left:50%;top:50%;transform:translate(-50%,-50%)}
+.fm::before{width:6px;height:1.8px}.fm::after{width:1.8px;height:6px}
+a.btn{text-decoration:none;color:#101008;display:inline-block}
+.urls{font-size:12px;word-break:break-all;margin:4px 0}.urls code{background:var(--soft);border-radius:6px;padding:1px 5px}
 footer{max-width:760px;margin:0 auto;padding:4px 16px 30px;font-size:12px;color:var(--mut)}
 </style>
 <main>
@@ -107,8 +140,10 @@ footer{max-width:760px;margin:0 auto;padding:4px 16px 30px;font-size:12px;color:
   <section class="panel" id="p-armuzna" role="tabpanel">
     <div class="ph"><h2>Armuzna</h2><p class="small mut">Arafah, Muzdalifah, Mina · 8–14 Dzulhijjah</p></div>
     <div class="chips" id="am-chips"></div>
-    <div class="figure" id="am-fig"></div>
+    <div class="mapbox" id="am-box"><div class="zoom" id="am-zoom"></div><div class="hint">Geser · cubit atau + untuk perbesar · ketuk tanda +</div></div>
+    <div class="legend" id="am-leg"></div>
     <p class="small mut" id="am-note"></p>
+    <div class="card" id="am-fcard" hidden></div>
     <div class="card" id="am-card"></div>
     <div class="card"><h3>Detail Mina <span id="mn-pill"></span></h3><div class="figure in" id="mn-fig"></div><div id="mn-info"></div></div>
     <div class="card danger" id="am-bahaya"></div>
@@ -117,6 +152,10 @@ footer{max-width:760px;margin:0 auto;padding:4px 16px 30px;font-size:12px;color:
 
   <section class="panel" id="p-madinah" role="tabpanel">
     <div class="ph"><h2>Madinah</h2><p class="small mut">Markaziyah, ring utama sekitar Masjid Nabawi</p></div>
+    <div class="mapbox" id="md-box"><div class="zoom" id="md-zoom"></div><div class="hint">Geser · cubit atau + untuk perbesar · ketuk tanda +</div></div>
+    <div class="legend" id="md-leg"></div>
+    <div class="card" id="md-fcard" hidden></div>
+    <p class="small mut" style="margin:14px 2px 4px">Skema Markaziyah (digambar, tidak sesuai skala)</p>
     <div class="figure" id="md-fig"></div>
     <div class="card" id="md-card"></div>
   </section>
@@ -160,18 +199,26 @@ function dist(a,b){const R=6371000,r=Math.PI/180,p1=a.lat*r,p2=b.lat*r,dp=p2-p1,
 function expand(rs){const o=[];for(const [a,b] of rs)for(let c=a;c<=b;c++)o.push(c);return o}
 function parseCSV(t){const L=t.trim().split(/\r?\n/),k=L[0].split(',');return L.slice(1).map(l=>{const v=l.split(','),o={};k.forEach((x,i)=>o[x]=(v[i]||'').trim());const code=+o.code;return{code,name:o.name.replace(/\s+/g,' '),lat:+o.lat,lon:+o.lon,km:+o.km,cap:+o.cap,wil:o.wil,poskes:o.poskes==='ya',sek:code>=1000?10:Math.floor(code/100),rute:[]}})}
 
-let D,HOT=[];const BY={},SEK={},WIL={},TER={};let RUTE=[];const VIEWS={};let MK=null,BS=null;
+let D,HOT=[],FAS=[],FJ={},FMETA={},FSRC={};const BY={},SEK={},WIL={},TER={},FBY={};let RUTE=[];const VIEWS={};let MK=null,BS=null,ACTIVE=null;const ALLV=[];
+const AREA={makkah:'Makkah',mina:'Mina',muzdalifah:'Muzdalifah',arafah:'Arafah',madinah:'Madinah'};
+let BM='hitam';try{const q=localStorage.getItem('peta-haji-dasar');if(q==='osm'||q==='hitam')BM=q}catch(_){}
 
-/* ---------- proyeksi peta Makkah: 100 unit = 1 km ---------- */
+/* ---------- proyeksi lokal (equirectangular): 100 unit = 1 km ---------- */
 const KX=111.32*Math.cos(21.414*Math.PI/180),KY=110.57;let G=null;
-function geoInit(){const pts=[...HOT,...D.terminal,D.titik.kabah],pad=.35;let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const p of pts){a=Math.min(a,p.lon);b=Math.max(b,p.lon);c=Math.min(c,p.lat);e=Math.max(e,p.lat)}G={lon0:a-pad/KX,lat1:e+pad/KY,W:Math.round((b-a)*KX*100+pad*200),H:Math.round((e-c)*KY*100+pad*200)}}
-const P=(lat,lon)=>[(lon-G.lon0)*KX*100,(G.lat1-lat)*KY*100];
+function mkGeo(pts,pad=.35,asp=1e9,lat0=21.414){const kx=111.32*Math.cos(lat0*Math.PI/180);let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const p of pts){a=Math.min(a,p.lon);b=Math.max(b,p.lon);c=Math.min(c,p.lat);e=Math.max(e,p.lat)}let W=Math.round((b-a)*kx*100+pad*200),H_=Math.round((e-c)*KY*100+pad*200),lat1=e+pad/KY;if(W/H_>asp){const nh=Math.round(W/asp);lat1+=(nh-H_)/2/(KY*100);H_=nh}return{lon0:a-pad/kx,lat1,W,H:H_,kx}}
+function geoInit(){G=mkGeo([...HOT,...D.terminal,D.titik.kabah,...FAS.filter(f=>f.area==='makkah')],.35)}
+const P=(lat,lon,g=G)=>[(lon-g.lon0)*g.kx*100,(g.lat1-lat)*KY*100];
+const unP=(x,y,g)=>[g.lat1-y/(KY*100),g.lon0+x/(g.kx*100)];
+const llTile=(lat,lon,z)=>{const n=2**z,r=lat*Math.PI/180;return[(lon+180)/360*n,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n]};
+const tileLL=(x,y,z)=>{const n=2**z;return[Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI,x/n*360-180]};
 
 class MapView{
-  constructor(box){
-    this.box=box;this.W=G.W;this.H=G.H;
-    const svg=this.svg=S('svg',{viewBox:`0 0 ${G.W} ${G.H}`,role:'img'});svg.style.aspectRatio=`${G.W} / ${G.H}`;box.prepend(svg);
-    this.vb={x:0,y:0,w:G.W,h:G.H};this.fixed=[];this.dots=[];this.zl=[];this.ptr=new Map();this.raf=0;this.moved=0;this.ontap=null;this.onchange=null;
+  constructor(box,geo=G){
+    this.box=box;this.geo=geo;this.W=geo.W;this.H=geo.H;
+    const svg=this.svg=S('svg',{viewBox:`0 0 ${geo.W} ${geo.H}`,role:'img'});svg.style.aspectRatio=`${geo.W} / ${geo.H}`;box.prepend(svg);
+    this.sb=H('div',{class:'sbar'});this.at=H('div',{class:'attr'});box.append(this.sb,this.at);
+    this.tl=null;this.tmap=new Map();this.need=new Set();this.tok=0;this.terr=0;this.tdead=false;this.tdb=0;this.tgc=0;ALLV.push(this);this.mode();
+    this.vb={x:0,y:0,w:geo.W,h:geo.H};this.fixed=[];this.dots=[];this.zl=[];this.ptr=new Map();this.raf=0;this.moved=0;this.ontap=null;this.onchange=null;
     svg.addEventListener('pointerdown',e=>{this.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(this.ptr.size===1)this.moved=0;cancelAnimationFrame(this.raf)});
     svg.addEventListener('pointermove',e=>{const p=this.ptr.get(e.pointerId);if(!p)return;
       if(this.ptr.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;this.moved+=Math.abs(dx)+Math.abs(dy);if(this.moved>6){try{svg.setPointerCapture(e.pointerId)}catch(_){}const u=this.u();this.set({x:this.vb.x-dx*u,y:this.vb.y-dy*u,w:this.vb.w})}}
@@ -186,7 +233,7 @@ class MapView{
   z(){return this.W/this.vb.w}
   clamp(v){const w=Math.min(this.W,Math.max(this.W/30,v.w)),h=w*this.H/this.W;return{x:Math.min(this.W-w,Math.max(0,v.x)),y:Math.min(this.H-h,Math.max(0,v.y)),w,h}}
   set(v){this.vb=this.clamp(v);const b=this.vb;this.svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.w} ${b.h}`);this.paint()}
-  paint(){const u=this.u(),z=this.z(),r=Math.min(7.5,2.6+z*.5)*u;for(const c of this.dots)c.setAttribute('r',r*(c._k||1));for(const f of this.fixed)f.g.setAttribute('transform',`translate(${f.x} ${f.y}) scale(${u})`);for(const l of this.zl)l.g.style.display=(z>=l.min&&z<l.max)?'':'none';if(this.onchange)this.onchange(z)}
+  paint(){const u=this.u(),z=this.z(),r=Math.min(7.5,2.6+z*.5)*u;for(const c of this.dots)c.setAttribute('r',r*(c._k||1));for(const f of this.fixed)f.g.setAttribute('transform',`translate(${f.x} ${f.y}) scale(${u})`);for(const l of this.zl)l.g.style.display=(z>=l.min&&z<l.max)?'':'none';if(this.onchange)this.onchange(z);this.sbar();this.qt();if(ACTIVE===this)updateGM()}
   zoomAt(f,px,py){const u=this.u(),b=this.vb,ux=b.x+px*u,uy=b.y+py*u;const w=Math.min(this.W,Math.max(this.W/30,b.w*f)),k=w/b.w;this.set({x:ux-(ux-b.x)*k,y:uy-(uy-b.y)*k,w})}
   zoomBtn(f){const r=this.svg.getBoundingClientRect();this.zoomAt(f,r.width/2,r.height/2)}
   anim(to){cancelAnimationFrame(this.raf);to=this.clamp(to);if(RM||!this.svg.clientWidth){this.set(to);return}const fr={...this.vb},t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/450),e=1-Math.pow(1-p,3);this.set({x:fr.x+(to.x-fr.x)*e,y:fr.y+(to.y-fr.y)*e,w:fr.w+(to.w-fr.w)*e});if(p<1)this.raf=requestAnimationFrame(st)};this.raf=requestAnimationFrame(st)}
@@ -194,19 +241,64 @@ class MapView{
   home(){this.anim({x:0,y:0,w:this.W})}
   refresh(){this.set(this.vb)}
   fix(x,y,g){const r={x,y,g};this.fixed.push(r);return r}
+  mode(){const osm=BM==='osm'&&!this.tdead&&navigator.onLine!==false;this.box.classList.toggle('bm-osm',osm);this.box.classList.toggle('bm-hitam',!osm);const t=osm?'© OpenStreetMap contributors':(BM==='osm'?'OpenStreetMap tidak tersedia · dasar hitam':'');this.at.textContent=t;this.at.className='attr'+(osm?'':' dark');this.at.style.display=t?'':'none';return osm}
+  qt(){clearTimeout(this.tdb);this.tdb=setTimeout(()=>this.tiles(),130)}
+  tiles(){
+    const osm=this.mode();if(!this.tl)return;
+    if(!osm){if(this.tmap.size){this.tl.replaceChildren();this.tmap.clear();this.need=new Set()}return}
+    const wpx=this.svg.clientWidth;if(!wpx)return;
+    const b=this.vb,g=this.geo,[clat]=unP(b.x+b.w/2,b.y+b.h/2,g),mpp=(b.w/wpx)*10;
+    const z=Math.max(8,Math.min(17,Math.round(Math.log2(156543.03*Math.cos(clat*Math.PI/180)/mpp))));
+    const m=.12,[la0,lo0]=unP(b.x-b.w*m,b.y-b.h*m,g),[la1,lo1]=unP(b.x+b.w*(1+m),b.y+b.h*(1+m),g);
+    const [x0,y0]=llTile(la0,lo0,z),[x1,y1]=llTile(la1,lo1,z),need=new Set();
+    for(let tx=Math.floor(x0);tx<=Math.floor(x1)&&need.size<40;tx++)for(let ty=Math.floor(y0);ty<=Math.floor(y1);ty++)need.add(z+'/'+tx+'/'+ty);
+    this.need=need;
+    for(const k of need){if(this.tmap.has(k))continue;const [zz,tx,ty]=k.split('/').map(Number),[a1,a2]=tileLL(tx,ty,zz),[c1,c2]=tileLL(tx+1,ty+1,zz),[px,py]=P(a1,a2,g),[qx,qy]=P(c1,c2,g);
+      const im=S('image',{x:px,y:py,width:qx-px,height:qy-py,href:`https://tile.openstreetmap.org/${k}.png`,preserveAspectRatio:'none'},this.tl);
+      im.addEventListener('load',()=>{im.dataset.ok='1';this.tok++;this.sweep()});
+      im.addEventListener('error',()=>{im.remove();this.tmap.delete(k);this.terr++;if(!this.tok&&this.terr>=Math.min(3,this.need.size)){this.tdead=true;this.tiles()}});
+      this.tmap.set(k,im)}
+    this.sweep();clearTimeout(this.tgc);this.tgc=setTimeout(()=>this.sweep(true),1500)
+  }
+  sweep(force){let ok=true;for(const k of this.need){const im=this.tmap.get(k);if(!im||!im.dataset.ok){ok=false;break}}if(ok||force)for(const [k,im] of [...this.tmap])if(!this.need.has(k)){im.remove();this.tmap.delete(k)}}
+  sbar(){const w=this.svg.clientWidth;if(!w)return;const kpp=this.u()/100;let L=.05;for(const t of [.05,.1,.2,.5,1,2,5,10,20])if(t/kpp<=100)L=t;this.sb.replaceChildren(L<1?Math.round(L*1000)+' m':L+' km',H('i',{style:`width:${Math.round(L/kpp)}px`}))}
 }
 function zoomUI(el,v,onHome){fill(el,H('button',{'aria-label':'Perbesar',onclick:()=>v.zoomBtn(1/1.7)},'+'),H('button',{'aria-label':'Perkecil',onclick:()=>v.zoomBtn(1.7)},'−'),H('button',{'aria-label':'Tampilkan semua',title:'Tampilkan semua',onclick:onHome,style:'font-size:12px'},'ALL'))}
-function geoBase(v){
-  const g=S('g',{},v.svg);S('rect',{x:0,y:0,width:G.W,height:G.H,fill:'var(--map)'},g);
-  const [kx,ky]=P(D.titik.kabah.lat,D.titik.kabah.lon);
-  for(let r=1;r<=7;r++){S('circle',{cx:kx,cy:ky,r:r*100,fill:'none',stroke:'var(--grid)','stroke-width':1.2,'vector-effect':'non-scaling-stroke'},g);const a=108*Math.PI/180,x=kx+Math.sin(a)*r*100,y=ky-Math.cos(a)*r*100;if(x<G.W-24&&y<G.H-8){const f=v.fix(x,y,S('g',{},g));S('text',{class:'lbl s',x:0,y:3,'text-anchor':'middle'},f.g).textContent=r+' km'}}
+function geoBase(v,c=D.titik.kabah,n=7){
+  const g=S('g',{},v.svg);S('rect',{x:0,y:0,width:v.geo.W,height:v.geo.H,fill:'var(--map)'},g);v.tl=S('g',{style:'pointer-events:none'},g);
+  if(!c||!n)return g;
+  const [kx,ky]=P(c.lat,c.lon,v.geo);
+  for(let r=1;r<=n;r++){S('circle',{cx:kx,cy:ky,r:r*100,fill:'none',stroke:'var(--grid)','stroke-width':1.2,'vector-effect':'non-scaling-stroke'},g);const a=108*Math.PI/180,x=kx+Math.sin(a)*r*100,y=ky-Math.cos(a)*r*100;if(x<v.geo.W-24&&y<v.geo.H-8&&x>24&&y>10){const f=v.fix(x,y,S('g',{},g));S('text',{class:'lbl s',x:0,y:3,'text-anchor':'middle'},f.g).textContent=r+' km'}}
   return g;
 }
-function kabahMark(v,parent,label){const [x,y]=P(D.titik.kabah.lat,D.titik.kabah.lon);const f=v.fix(x,y,S('g',{},parent));S('rect',{x:-6,y:-6,width:12,height:12,rx:1.5,fill:'#101008',stroke:'var(--map)','stroke-width':1.5},f.g);S('rect',{x:-6,y:-3,width:12,height:2.4,fill:'#FFD23F'},f.g);S('text',{class:'lbl',x:0,y:-11,'text-anchor':'middle'},f.g).textContent=label;return f}
+function kabahMark(v,parent,label){const [x,y]=P(D.titik.kabah.lat,D.titik.kabah.lon,v.geo);const f=v.fix(x,y,S('g',{},parent));S('rect',{x:-6,y:-6,width:12,height:12,rx:1.5,fill:'var(--kb,#101008)',stroke:'var(--halo,var(--map))','stroke-width':1.5},f.g);S('rect',{x:-6,y:-3,width:12,height:2.4,fill:'#FFD23F'},f.g);S('text',{class:'lbl',x:0,y:-11,'text-anchor':'middle'},f.g).textContent=label;return f}
+
+/* ---------- fasilitas kesehatan, Google Maps, dasar peta ---------- */
+const gmUrl=(la,lo)=>`https://www.google.com/maps/search/?api=1&query=${la},${lo}`;
+const osmUrl=(la,lo)=>`https://www.openstreetmap.org/?mlat=${la}&mlon=${lo}#map=18/${la}/${lo}`;
+function facMark(v,f,parent,zmin=0){
+  const g=S('g',{'data-k':'f'+f.id,style:'cursor:pointer'},parent),[x,y]=P(f.lat,f.lon,v.geo),fx=v.fix(x,y,g),s=f.jenis==='rs'?16:12,col=f.status==='belum_final'?'#8a8a8a':'#C8283A';
+  S('circle',{r:s*.95,fill:'transparent'},fx.g);
+  S('rect',{x:-s/2,y:-s/2,width:s,height:s,rx:3,fill:'#fff',stroke:col,'stroke-width':1.8},fx.g);
+  const c=s*.27;S('path',{d:`M${-c} 0H${c}M0 ${-c}V${c}`,stroke:col,'stroke-width':s>14?3:2.2},fx.g);
+  if(zmin>0&&f.jenis!=='rs')v.zl.push({g,min:zmin,max:1e9});
+  return fx}
+function facCard(f,refName,ref){
+  const d=ref?dist(f,ref)/1000:null;
+  return [H('h3',{},f.nama,pill(f.status)),H('p',{class:'small mut',style:'margin:2px 0 0'},`${FJ[f.jenis]||f.jenis} · ${AREA[f.area]||f.area}`),
+    d!=null&&H('div',{class:'stats'},stat(km(d),`ke ${refName}, garis lurus`)),
+    f.nama_ar&&row('Nama Arab',H('span',{dir:'rtl'},f.nama_ar)),
+    row('Sumber',f.sumber==='osm'?'OpenStreetMap (ODbL)':'My Maps Kesehatan Haji 2026'),
+    row('Koordinat',`${f.lat.toFixed(5)}, ${f.lon.toFixed(5)}`),
+    f.catatan&&H('p',{class:'small mut'},f.catatan),
+    H('p',{class:'small mut'},'Daftar tidak lengkap dan bukan daftar resmi. Dalam keadaan darurat hubungi petugas kesehatan kloter atau PPIH.'),
+    H('div',{class:'btns'},H('a',{class:'btn',href:gmUrl(f.lat,f.lon),target:'_blank',rel:'noopener'},'Buka di Google Maps ↗'),H('a',{class:'btn',href:osmUrl(f.lat,f.lon),target:'_blank',rel:'noopener'},'OpenStreetMap ↗'))]}
+function updateGM(){const v=ACTIVE;if(!v||!v.svg.clientWidth)return;const b=v.vb,[la,lo]=unP(b.x+b.w/2,b.y+b.h/2,v.geo),mpp=(b.w/v.svg.clientWidth)*10,z=Math.max(3,Math.min(20,Math.round(Math.log2(156543.03*Math.cos(la*Math.PI/180)/mpp)))),at=`${la.toFixed(5)},${lo.toFixed(5)},${z}z`;$('gm').href=`https://www.google.com/maps/@${at}`;$('gms').href=`https://www.google.com/maps/@${at}/data=!3m1!1e3`}
+function setBM(m){BM=m;try{localStorage.setItem('peta-haji-dasar',m)}catch(_){}for(const b of document.querySelectorAll('[data-bm]'))b.setAttribute('aria-pressed',String(b.dataset.bm===m));for(const v of ALLV){v.tdead=false;v.terr=0;v.tok=0;v.tiles()}}
 
 /* ---------- tab ---------- */
 const TABS=['makkah','armuzna','madinah','bus','data'];
-function show(){const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'makkah';for(const b of document.querySelectorAll('.tab'))b.setAttribute('aria-selected',String(b.dataset.tab===t));for(const x of TABS)$('p-'+x).classList.toggle('on',x===t);for(const v of VIEWS[t]||[])v.refresh()}
+function show(){const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'makkah';for(const b of document.querySelectorAll('.tab'))b.setAttribute('aria-selected',String(b.dataset.tab===t));for(const x of TABS)$('p-'+x).classList.toggle('on',x===t);ACTIVE=(VIEWS[t]||[])[0]||null;$('bmbar').hidden=!ACTIVE;$('bmnote').hidden=!ACTIVE;for(const v of VIEWS[t]||[])v.refresh();updateGM()}
 function go(t){if(location.hash!=='#'+t){try{location.hash=t}catch(_){}}show()}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
 
@@ -214,27 +306,29 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>go(b
 function buildMakkah(){
   const v=new MapView($('mk-box'));VIEWS.makkah=[v];geoBase(v);
   const col=h=>`var(--${(WIL[h.wil]||{warna:'mut'}).warna})`;
-  const dl=S('g',{},v.svg),hl=S('g',{},v.svg),lab=S('g',{},v.svg),dots={};
-  for(const h of HOT){const big=h.code===1001?2.1:1;const c=S('circle',{cx:h.x,cy:h.y,r:3,fill:col(h),class:h.poskes?'pk':''},dl);c._k=big;v.dots.push(c);dots[h.code]=c;const t=S('circle',{cx:h.x,cy:h.y,r:8,fill:'transparent','data-k':'h'+h.code},hl);t._k=big*2.4;v.dots.push(t)}
+  const dl=S('g',{},v.svg),hl=S('g',{},v.svg),fl=S('g',{},v.svg),lab=S('g',{},v.svg),dots={};
+  for(const h of HOT){const big=h.code===1001?2.1:1;const c=S('circle',{cx:h.x,cy:h.y,r:3,fill:col(h),class:'dd'+(h.poskes?' pk':'')},dl);c._k=big;v.dots.push(c);dots[h.code]=c;const t=S('circle',{cx:h.x,cy:h.y,r:8,fill:'transparent','data-k':'h'+h.code},hl);t._k=big*2.4;v.dots.push(t)}
   const WOFF={SYISYAH:[14,30,'middle'],RAUDHAH:[-8,-16,'end'],JARWAL:[-6,-16,'start'],MISFALAH:[0,28,'middle'],AZIZIAH:[-14,-12,'end']};
   for(const w of D.wilayah){const hs=HOT.filter(h=>h.wil===w.id);if(!hs.length)continue;const f=v.fix(avg(hs.map(h=>h.x)),avg(hs.map(h=>h.y)),S('g',{},lab));const [dx,dy,an]=WOFF[w.id]||[0,-14,'middle'];S('text',{class:'lbl',x:dx,y:dy,'text-anchor':an,style:`fill:var(--${w.warna})`},f.g).textContent=w.nama;v.zl.push({g:f.g,min:0,max:2.4})}
   for(const s of D.sektor){const hs=HOT.filter(h=>h.sek===s.id);s.cx=avg(hs.map(h=>h.x));s.top=Math.min(...hs.map(h=>h.y));const f=v.fix(s.cx,s.top,S('g',{'data-k':'s'+s.id,style:'cursor:pointer'},lab));S('rect',{x:-15,y:-28,width:30,height:18,rx:9,fill:'var(--card)',stroke:'var(--line)','stroke-width':1.5},f.g);S('text',{class:'tl',x:0,y:-15,'text-anchor':'middle',style:'font-size:11px'},f.g).textContent='S'+s.id;v.zl.push({g:f.g,min:2.4,max:1e9})}
   kabahMark(v,lab,'Masjidil Haram');
+  for(const f of FAS.filter(f=>f.area==='makkah'))facMark(v,f,fl);
   const ring=v.fix(0,0,S('g',{style:'display:none'},lab));S('circle',{r:11,fill:'none',stroke:'var(--ink)','stroke-width':2.5},ring.g);
-  const st={s:null,h:null};
+  const st={s:null,h:null,f:null,fl:true};
   const sekColor=id=>{const c={};for(const h of HOT)if(h.sek===id)c[h.wil]=(c[h.wil]||0)+1;return WIL[Object.keys(c).sort((a,b)=>c[b]-c[a])[0]].warna};
   function draw(){
-    fill($('mk-chips'),chip('Semua',st.s==null,null,()=>pickS(null)),D.sektor.map(s=>chip('Sektor '+s.id,st.s===s.id,sekColor(s.id),()=>pickS(s.id))));
+    fill($('mk-chips'),chip('Semua',st.s==null,null,()=>pickS(null)),D.sektor.map(s=>chip('Sektor '+s.id,st.s===s.id,sekColor(s.id),()=>pickS(s.id))),chip('RS, klinik',st.fl,null,()=>{st.fl=!st.fl;fl.style.display=st.fl?'':'none';draw()}));
     for(const h of HOT)dots[h.code].style.opacity=(st.s==null||h.sek===st.s)?1:.16;
-    if(st.h){const h=BY[st.h];ring.x=h.x;ring.y=h.y;ring.g.style.display=''}else ring.g.style.display='none';
+    if(st.f){const f=FBY[st.f];[ring.x,ring.y]=P(f.lat,f.lon);ring.g.style.display=''}else if(st.h){const h=BY[st.h];ring.x=h.x;ring.y=h.y;ring.g.style.display=''}else ring.g.style.display='none';
     v.paint();
-    fill($('mk-card'),st.h?hotelCard(BY[st.h]):st.s?sekCard(SEK[st.s]):overview());
+    fill($('mk-card'),st.f?facCard(FBY[st.f],"Ka'bah",D.titik.kabah):st.h?hotelCard(BY[st.h]):st.s?sekCard(SEK[st.s]):overview());
   }
-  function pickS(id){st.s=id;st.h=null;draw();if(id==null)v.home();else v.fit(HOT.filter(h=>h.sek===id).map(h=>[h.x,h.y]),170)}
-  function pickH(code){const h=BY[code];st.h=code;if(st.s!=null&&st.s!==h.sek)st.s=h.sek;draw()}
-  v.ontap=el=>{if(!el){if(st.h){st.h=null;draw()}return}const k=el.dataset.k;if(k[0]==='h')pickH(+k.slice(1));else if(k[0]==='s')pickS(+k.slice(1))};
+  function pickS(id){st.s=id;st.h=null;st.f=null;draw();if(id==null)v.home();else v.fit(HOT.filter(h=>h.sek===id).map(h=>[h.x,h.y]),170)}
+  function pickF(id){st.f=id;st.h=null;draw()}
+  function pickH(code){const h=BY[code];st.h=code;st.f=null;if(st.s!=null&&st.s!==h.sek)st.s=h.sek;draw()}
+  v.ontap=el=>{if(!el){if(st.h||st.f){st.h=null;st.f=null;draw()}return}const k=el.dataset.k;if(k[0]==='h')pickH(+k.slice(1));else if(k[0]==='s')pickS(+k.slice(1));else if(k[0]==='f')pickF(k.slice(1))};
   zoomUI($('mk-zoom'),v,()=>pickS(null));
-  fill($('mk-leg'),D.wilayah.map(w=>H('span',{},H('i',{class:'dot',style:`background:var(--${w.warna})`}),w.nama)),H('span',{},H('i',{class:'dot',style:'background:var(--mut);box-shadow:0 0 0 1.6px var(--ink)'}),'bergaris = ada pos kesehatan'),H('span',{},H('i',{class:'dot',style:'background:#101008;border-radius:2px'}),'Masjidil Haram'));
+  fill($('mk-leg'),D.wilayah.map(w=>H('span',{},H('i',{class:'dot',style:`background:var(--${w.warna})`}),w.nama)),H('span',{},H('i',{class:'dot',style:'background:var(--mut);box-shadow:0 0 0 1.6px var(--ink)'}),'bergaris = ada pos kesehatan'),H('span',{},H('i',{class:'dot',style:'background:#101008;border-radius:2px'}),'Masjidil Haram'),H('span',{},H('i',{class:'fm'}),'rumah sakit, klinik'));
   function overview(){
     const rows=D.wilayah.map(w=>{const hs=HOT.filter(h=>h.wil===w.id);if(!hs.length)return null;const sk=[...new Set(hs.map(h=>h.sek))].sort((a,b)=>a-b),k=hs.map(h=>h.km),lo=Math.min(...k),hi=Math.max(...k);return H('div',{class:'wrow'},H('i',{class:'dot',style:`background:var(--${w.warna})`}),H('div',{},H('b',{},w.nama),H('div',{class:'small mut'},`Sektor ${sk.join(', ')} · ${hs.length} hotel · ${lo===hi?km(lo):nf(lo)+'–'+km(hi)} ke Ka'bah`)))});
     return [H('h3',{},'Ringkasan musim 2026',pill(D.makkah.status)),H('p',{class:'small'},D.makkah.ringkas),rows,H('p',{class:'small mut'},D.makkah.catatan_koordinat),H('p',{class:'small mut'},'Pilih sektor di atas, atau perbesar peta lalu ketuk titik hotel.')];
@@ -267,7 +361,7 @@ function buildBus(){
   for(const r of RUTE){const hs=r.codes.map(c=>BY[c]);r.cx=avg(hs.map(h=>h.x))+(r.no===14?-7:r.no===15?7:0);r.cy=avg(hs.map(h=>h.y))}
   const ll=S('g',{},v.svg),dl=S('g',{},v.svg),hl=S('g',{},v.svg),lab=S('g',{},v.svg),dots={};
   for(const r of RUTE){const t=TER[r.terminal];r.el=S('line',{x1:r.cx,y1:r.cy,x2:t.x,y2:t.y,stroke:tcol(r.terminal),'stroke-width':2,'stroke-linecap':'round','vector-effect':'non-scaling-stroke'},ll)}
-  for(const h of HOT){const big=h.code===1001?2.1:1;const c=S('circle',{cx:h.x,cy:h.y,r:3,fill:tcol(RUTE.find(r=>r.no===h.rute[0]).terminal)},dl);c._k=big;v.dots.push(c);dots[h.code]=c;const t=S('circle',{cx:h.x,cy:h.y,r:8,fill:'transparent','data-k':'h'+h.code},hl);t._k=big*2.4;v.dots.push(t)}
+  for(const h of HOT){const big=h.code===1001?2.1:1;const c=S('circle',{cx:h.x,cy:h.y,r:3,class:'dd',fill:tcol(RUTE.find(r=>r.no===h.rute[0]).terminal)},dl);c._k=big;v.dots.push(c);dots[h.code]=c;const t=S('circle',{cx:h.x,cy:h.y,r:8,fill:'transparent','data-k':'h'+h.code},hl);t._k=big*2.4;v.dots.push(t)}
   for(const r of RUTE){r.badge=v.fix(r.cx,r.cy,S('g',{'data-k':'r'+r.no,style:'cursor:pointer;display:none'},lab));S('circle',{r:10,fill:tcol(r.terminal),stroke:'var(--card)','stroke-width':2},r.badge.g);S('text',{class:'tl',x:0,y:4,'text-anchor':'middle',style:'font-size:11px;fill:var(--on)'},r.badge.g).textContent=r.no}
   kabahMark(v,lab,"Ka'bah");
   const TOFF={'syib-amir':[13,4,'start'],'jabal-kabah':[0,-15,'middle'],'ajyad':[13,5,'start']};
@@ -311,26 +405,36 @@ function buildBus(){
 
 /* ---------- ARMUZNA ---------- */
 function buildArmuzna(){
-  const A=D.armuzna;
-  const svg=S('svg',{viewBox:'0 0 360 330',role:'img','aria-label':'Peta skematik Makkah, Mina, Muzdalifah, dan Arafah'});$('am-fig').prepend(svg);
-  const X=lon=>34+(lon-39.826)*1800,Y=lat=>62+(21.4225-lat)*3300,T={};
-  for(const t of A.titik)T[t.id]={...t,x:X(t.lon),y:Y(t.lat)};
-  const pd=r=>{const a=T[r.dari],b=T[r.ke];return r.id==='MK-AR'?`M${a.x} ${a.y}Q120 262 ${b.x} ${b.y}`:`M${a.x} ${a.y}L${b.x} ${b.y}`};
-  const base=S('g',{},svg),act=S('g',{},svg),cg=S('g',{},svg),ng=S('g',{},svg);
-  for(const r of A.ruas){S('path',{d:pd(r),fill:'none',stroke:'var(--grid)','stroke-width':4,'stroke-linecap':'round','stroke-dasharray':'2 8'},base);r.el=S('path',{d:pd(r),fill:'none',stroke:'var(--or)','stroke-width':5,'stroke-linecap':'round',class:'flow',style:'display:none'},act)}
-  const CP={'MK-MN':[90,100],'MN-MZ':[214,118],'AR-MZ':[300,214],'MK-AR':[147,217]};
-  for(const r of A.ruas){const [x,y]=CP[r.id]||[180,165];const txt=r.km+(r.catatan?'*':'');const w=txt.length*7.3+16;const g=S('g',{transform:`translate(${x} ${y})`},cg);S('rect',{x:-w/2,y:-11,width:w,height:22,rx:8,fill:'#FFD23F',stroke:'var(--line)','stroke-width':2},g);S('text',{class:'tl',x:0,y:4.5,'text-anchor':'middle',style:'fill:#101008;font-size:12px'},g).textContent=txt;r.chip=g}
-  const LAB={MK:[22,30,'start'],MN:[152,58,'start'],MZ:[234,166,'start'],AR:[330,304,'end']};
-  for(const t of Object.values(T)){const g=S('g',{},ng);t.pulse=S('circle',{cx:t.x,cy:t.y,r:14,fill:'none',stroke:'var(--or)','stroke-width':3,class:'pulse',style:'display:none'},g);t.dot=S('circle',{cx:t.x,cy:t.y,r:9,fill:'var(--card)',stroke:'var(--line)','stroke-width':3},g);const [lx,ly,an]=LAB[t.id]||[t.x+12,t.y,'start'];S('text',{class:'tl',x:lx,y:ly,'text-anchor':an},g).textContent=t.nama.toUpperCase();S('text',{class:'tl s',x:lx,y:ly+14,'text-anchor':an},g).textContent=t.sub}
-  S('text',{class:'tl s',x:352,y:18,'text-anchor':'end'},svg).textContent='Skematik · jarak jalan perkiraan';
+  const A=D.armuzna,FA=FAS.filter(f=>['mina','muzdalifah','arafah'].includes(f.area));
+  const geo=mkGeo([...A.titik,...FA],1.2,1.3);
+  const v=new MapView($('am-box'),geo);VIEWS.armuzna=[v];geoBase(v,null,0);
+  const T={};for(const t of A.titik){const [x,y]=P(t.lat,t.lon,geo);T[t.id]={...t,x,y}}
+  const base=S('g',{},v.svg),act=S('g',{},v.svg),fl=S('g',{},v.svg),cg=S('g',{},v.svg),ng=S('g',{},v.svg);
+  const LS={fill:'none','vector-effect':'non-scaling-stroke','stroke-linecap':'round','stroke-linejoin':'round'};
+  const pts=r=>r.garis.map(([la,lo])=>P(la,lo,geo));
+  const pd=r=>'M'+pts(r).map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+  const mid=r=>{const q=pts(r),ls=[];let L=0;for(let i=1;i<q.length;i++){const d=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);ls.push(d);L+=d}let h=L/2,i=0;while(i<ls.length-1&&h>ls[i]){h-=ls[i];i++}const t=ls[i]?h/ls[i]:0;return[q[i][0]+(q[i+1][0]-q[i][0])*t,q[i][1]+(q[i+1][1]-q[i][1])*t]};
+  for(const r of A.ruas){S('path',{d:pd(r),...LS,stroke:'var(--mut)','stroke-opacity':.55,'stroke-width':3,'stroke-dasharray':'2 7'},base);r.el=S('path',{d:pd(r),...LS,stroke:'var(--or)','stroke-width':5,class:'flow',style:'display:none'},act)}
+  for(const f of FA)facMark(v,f,fl,2.2);
+  for(const r of A.ruas){const [x,y]=mid(r),c=v.fix(x,y,S('g',{style:'display:none'},cg)),txt=r.km+(r.catatan?'*':''),w=txt.length*7.3+16;S('rect',{x:-w/2,y:-11,width:w,height:22,rx:8,fill:'#FFD23F',stroke:'#101008','stroke-width':2},c.g);S('text',{class:'tl',x:0,y:4.5,'text-anchor':'middle',style:'fill:#101008;font-size:12px'},c.g).textContent=txt;r.chip=c.g}
+  const LAB={MK:[-8,-16,'start'],MN:[0,-16,'middle'],MZ:[0,-16,'middle'],AR:[8,-16,'end'],JM:[0,24,'middle']};
+  for(const t of Object.values(T)){const f=v.fix(t.x,t.y,S('g',{},ng)),r0=t.kecil?6:9;t.pulse=S('circle',{r:r0+5,fill:'none',stroke:'var(--or)','stroke-width':3,class:'pulse',style:'display:none'},f.g);t.dot=S('circle',{r:r0,fill:'var(--card)',stroke:'var(--line)','stroke-width':t.kecil?2.5:3},f.g);const [lx,ly,an]=LAB[t.id]||[12,4,'start'];S('text',{class:'lbl',x:lx,y:ly,'text-anchor':an},f.g).textContent=t.kecil?t.nama:t.nama.toUpperCase();if(!t.kecil){const sb=S('text',{class:'lbl s',x:lx,y:ly+13,'text-anchor':an},f.g);sb.textContent=t.sub;v.zl.push({g:sb,min:1.8,max:1e9})}}
+  const ring=v.fix(0,0,S('g',{style:'display:none'},ng));S('circle',{r:13,fill:'none',stroke:'var(--ink)','stroke-width':2.5},ring.g);
+  let sel=null,cur=A.hari[0];
+  function setF(id){sel=id;const c=$('am-fcard');if(!id){c.hidden=true;ring.g.style.display='none';return}const f=FBY[id];[ring.x,ring.y]=P(f.lat,f.lon,geo);ring.g.style.display='';v.paint();c.hidden=false;fill(c,facCard(f,'Jamarat',D.titik.jamarat))}
+  v.ontap=el=>{const k=el&&el.dataset.k;if(k&&k[0]==='f')setF(k.slice(1));else if(sel)setF(null)};
+  zoomUI($('am-zoom'),v,()=>v.home());
+  fill($('am-leg'),H('span',{},H('i',{class:'fm'}),'rumah sakit, pusat kesehatan'),H('span',{},H('i',{class:'dot',style:'background:var(--or)'}),'titik aktif hari ini'),H('span',{},H('i',{style:'display:inline-block;width:18px;border-top:3px dashed var(--mut);opacity:.7'}),'rute jalan (ilustratif)'));
   const weak=A.ruas.find(r=>r.catatan);
-  fill($('am-note'),weak?`* ${weak.catatan}`:'',' Posisi titik ',pill(A.titik_status),'; angka jarak ',pill('perkiraan'),'.');
-  function pick(id){const d=A.hari.find(h=>h.id===id);
+  fill($('am-note'),weak?`* ${weak.catatan} `:'','Posisi titik ',pill(A.titik_status),' (My Maps 2026); garis dan angka jarak ',pill('perkiraan'),'. Fasilitas dari OpenStreetMap dan My Maps, tidak lengkap.');
+  const fitDay=d=>{const ps=d.aktif.map(i=>[T[i].x,T[i].y]);for(const rid of d.rute)ps.push(...pts(A.ruas.find(r=>r.id===rid)));v.fit(ps,ps.length>1?300:420,.25)};
+  function pick(id){const d=A.hari.find(h=>h.id===id);cur=d;
     fill($('am-chips'),A.hari.map(h=>chip(H('span',{},H('b',{},h.tgl),' · ',h.judul),h.id===id,null,()=>pick(h.id))));
-    for(const r of A.ruas){r.el.style.display=d.rute.includes(r.id)?'':'none';r.el.classList.toggle('rev',!!(d.balik&&d.balik.includes(r.id)));r.chip.style.opacity=d.rute.length&&!d.rute.includes(r.id)?.35:1}
+    for(const r of A.ruas){const on=d.rute.includes(r.id);r.el.style.display=on?'':'none';r.el.classList.toggle('rev',!!(d.balik&&d.balik.includes(r.id)));r.chip.style.display=on?'':'none'}
     for(const t of Object.values(T)){const on=d.aktif.includes(t.id);t.dot.setAttribute('fill',on?'var(--or)':'var(--card)');t.pulse.style.display=on?'':'none'}
-    fill($('am-card'),H('div',{class:'day'},H('div',{class:'dbox'},H('b',{},d.tgl),H('span',{},'DZULHIJJAH')),H('div',{},H('h3',{},d.judul),H('div',{class:'mut small'},d.sub))),H('ul',{class:'list'},d.info.map(i=>H('li',{class:i.n?'t-'+i.n:''},i.t))),H('p',{class:'small mut',style:'margin:10px 0 0'},A.catatan_fiqih));
-  }
+    const jr=d.rute.map(rid=>{const r=A.ruas.find(x=>x.id===rid);return row(`${T[r.dari].nama} → ${T[r.ke].nama}`,`${r.km} (berita) · garis lurus ${nf(r.km_lurus,1)} km · jalan OSRM ${nf(r.km_osrm,1)} km`)});
+    fill($('am-card'),H('div',{class:'day'},H('div',{class:'dbox'},H('b',{},d.tgl),H('span',{},'DZULHIJJAH')),H('div',{},H('h3',{},d.judul),H('div',{class:'mut small'},d.sub))),H('ul',{class:'list'},d.info.map(i=>H('li',{class:i.n?'t-'+i.n:''},i.t))),jr.length?H('h4',{},'Jarak ruas'):null,jr,H('p',{class:'small mut',style:'margin:10px 0 0'},A.catatan_fiqih));
+    v.paint();fitDay(d)}
   pick(A.hari[0].id);
   /* detail Mina */
   const M=A.mina,ms=S('svg',{viewBox:'0 0 360 220',role:'img','aria-label':'Skema tenda Mina, terowongan Muaisim, dan Jamarat'});$('mn-fig').prepend(ms);
@@ -349,6 +453,23 @@ function buildArmuzna(){
 }
 
 /* ---------- MADINAH ---------- */
+function buildMadinahMap(){
+  const FM=FAS.filter(f=>f.area==='madinah'),NB=D.titik.masjid_nabawi;
+  const geo=mkGeo([NB,...FM],.8,1.3,NB.lat);
+  const v=new MapView($('md-box'),geo);VIEWS.madinah=[v];geoBase(v,NB,8);
+  const fl=S('g',{},v.svg),lab=S('g',{},v.svg);
+  for(const f of FM)facMark(v,f,fl,1.7);
+  const [nx,ny]=P(NB.lat,NB.lon,geo),nm=v.fix(nx,ny,S('g',{},lab));
+  S('rect',{x:-9,y:-9,width:18,height:18,rx:4,fill:'var(--gr)',stroke:'var(--halo,var(--ink))','stroke-width':2.2},nm.g);
+  S('text',{class:'lbl',x:0,y:-15,'text-anchor':'middle'},nm.g).textContent='Masjid Nabawi';
+  const ring=v.fix(0,0,S('g',{style:'display:none'},lab));S('circle',{r:13,fill:'none',stroke:'var(--ink)','stroke-width':2.5},ring.g);
+  let sel=null;
+  function setF(id){sel=id;const c=$('md-fcard');if(!id){c.hidden=true;ring.g.style.display='none';return}const f=FBY[id];[ring.x,ring.y]=P(f.lat,f.lon,geo);ring.g.style.display='';v.paint();c.hidden=false;fill(c,facCard(f,'Masjid Nabawi',NB))}
+  v.ontap=el=>{const k=el&&el.dataset.k;if(k&&k[0]==='f')setF(k.slice(1));else if(sel)setF(null)};
+  const home=()=>v.fit([[nx-300,ny-300],[nx+300,ny+300]],300,.05);
+  zoomUI($('md-zoom'),v,home);home();
+  fill($('md-leg'),H('span',{},H('i',{class:'fm'}),'rumah sakit, klinik, pusat kesehatan (OpenStreetMap)'),H('span',{},H('i',{class:'dot',style:'background:var(--gr);border-radius:3px'}),'Masjid Nabawi'),H('span',{},'lingkaran = tiap 1 km'));
+}
 function buildMadinah(){
   const M=D.madinah,svg=S('svg',{viewBox:'0 0 360 300',role:'img','aria-label':'Skema area Markaziyah di sekitar Masjid Nabawi'});$('md-fig').prepend(svg);
   const cx=180,cy=152;
@@ -367,6 +488,7 @@ function buildMadinah(){
     M.wilayah.map(w=>row(w.nama,'sisi '+w.arah)),
     H('ul',{class:'list'},M.fakta.map(x=>H('li',{},x))),
     r27.length&&H('h4',{},'Musim 2027'),r27.map(x=>H('p',{class:'small',style:'margin:4px 0'},x.t,' ',pill(x.status))),
+    M.fasilitas_catatan&&H('p',{class:'small mut'},M.fasilitas_catatan),
     H('p',{class:'small mut'},'Sumber: '+M.sumber));
 }
 
@@ -376,6 +498,8 @@ function buildData(){
   const upd=[...D.pembaruan_lapangan].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
   fill($('dt'),
     card('Tentang data',row('Versi',m.versi),row('Diperbarui',tgl(m.diperbarui)),row('Musim data',m.musim_data),row('Musim target',m.musim_target),H('p',{class:'small mut'},m.peringatan)),
+    card('Fasilitas kesehatan',H('p',{class:'small'},`${FAS.length} titik: `+Object.entries(FAS.reduce((o,f)=>(o[f.area]=(o[f.area]||0)+1,o),{})).map(([a,n])=>`${AREA[a]||a} ${n}`).join(', ')+'.'),H('p',{class:'small mut'},FMETA.peringatan),Object.values(FSRC).map(x=>row(x.nama,x.lisensi))),
+    card('Data terbuka untuk project lain',H('p',{class:'small'},'Semua berkas bisa dibaca langsung tanpa kunci dan tanpa akun. Alamat di bawah berlaku untuk halaman ini; panduan lengkap ada di DATA.md.'),Object.entries(m.berkas||{}).map(([f,d])=>H('div',{class:'urls'},H('b',{},f),' · ',d,H('br'),H('code',{},new URL(f,location.href).href))),H('div',{class:'btns'},H('a',{class:'btn',href:'https://github.com/matahana/panduan-ibadah/blob/main/peta-haji/DATA.md',target:'_blank',rel:'noopener'},'Buka DATA.md ↗'),H('a',{class:'btn',href:'https://github.com/matahana/panduan-ibadah/tree/main/peta-haji',target:'_blank',rel:'noopener'},'Repositori ↗'))),
     card('Arti label',Object.entries(D.status).map(([k,v])=>row(pill(k),v))),
     card('Rencana musim 2027',H('p',{class:'small mut',style:'margin:4px 0 0'},D.rencana_2027_info),H('ul',{class:'list'},D.rencana_2027.map(x=>H('li',{},x.t,' ',pill(x.status))))),
     card('Pembaruan lapangan',upd.length?upd.map(u=>H('div',{class:'upd'},H('b',{},[tgl(u.tanggal),u.waktu_was&&u.waktu_was+' WAS',u.tempat].filter(Boolean).join(' · ')),' ',u.status&&pill(u.status),H('div',{},u.isi),H('div',{class:'small mut'},'Sumber: '+(u.sumber||'–')))):H('p',{class:'small mut'},'Belum ada. Kabar dari lapangan selama operasional haji dicatat di sini, lengkap dengan tanggal, jam WAS, tempat, dan sumber.')),
@@ -386,8 +510,8 @@ function buildData(){
 }
 
 /* ---------- mulai ---------- */
-function init(d,csv){
-  D=d;HOT=parseCSV(csv);
+function init(d,csv,F){
+  D=d;HOT=parseCSV(csv);FAS=F.fasilitas;FJ=F.jenis;FMETA=F.meta;FSRC=F.sumber;for(const f of FAS)FBY[f.id]=f;
   for(const h of HOT)BY[h.code]=h;for(const s of D.sektor)SEK[s.id]=s;for(const w of D.wilayah)WIL[w.id]=w;for(const t of D.terminal)TER[t.id]=t;
   RUTE=D.rute.map(r=>({...r,codes:expand(r.hotel).filter(c=>BY[c])}));
   for(const r of RUTE)for(const c of r.codes)BY[c].rute.push(r.no);
@@ -396,12 +520,14 @@ function init(d,csv){
   geoInit();for(const h of HOT)[h.x,h.y]=P(h.lat,h.lon);
   $('sub').textContent=`${D.meta.musim_data} · versi ${D.meta.versi} · diperbarui ${tgl(D.meta.diperbarui)}`;
   $('warn').textContent=D.meta.peringatan;
-  const parts=[['Makkah',buildMakkah],['Bus',buildBus],['Armuzna',buildArmuzna],['Madinah',buildMadinah],['Data',buildData]];
+  const parts=[['Makkah',buildMakkah],['Bus',buildBus],['Armuzna',buildArmuzna],['Peta Madinah',buildMadinahMap],['Madinah',buildMadinah],['Data',buildData]];
   for(const [n,f] of parts){try{f()}catch(e){console.error(e);const x=$('err');x.hidden=false;x.append(H('p',{},`Bagian ${n} gagal dimuat: ${e.message}`))}}
-  show();addEventListener('hashchange',show);
+  document.querySelectorAll('[data-bm]').forEach(b=>b.addEventListener('click',()=>setBM(b.dataset.bm)));
+  addEventListener('online',()=>{for(const v of ALLV){v.tdead=false;v.terr=0;v.tiles()}});addEventListener('offline',()=>{for(const v of ALLV)v.tiles()});
+  show();setBM(BM);addEventListener('hashchange',show);
 }
 const get=(u,k)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' ('+r.status+')');return r[k]()});
-Promise.all([get('peta-haji.json','json'),get('hotel-makkah-2026.csv','text')]).then(([d,c])=>init(d,c)).catch(e=>{const x=$('err');x.hidden=false;fill(x,H('h3',{},'Data peta belum bisa dimuat'),H('p',{class:'small'},String(e.message||e)),H('p',{class:'small mut'},'Halaman ini membaca peta-haji.json dan hotel-makkah-2026.csv dari folder yang sama. Bila dibuka dari komputer, jalankan server lokal, misalnya python3 -m http.server.'));$('sub').textContent='Data gagal dimuat'});
+Promise.all([get('peta-haji.json','json'),get('hotel-makkah-2026.csv','text'),get('fasilitas-kesehatan.json','json')]).then(([d,c,f])=>init(d,c,f)).catch(e=>{const x=$('err');x.hidden=false;fill(x,H('h3',{},'Data peta belum bisa dimuat'),H('p',{class:'small'},String(e.message||e)),H('p',{class:'small mut'},'Halaman ini membaca peta-haji.json, hotel-makkah-2026.csv, dan fasilitas-kesehatan.json dari folder yang sama. Bila dibuka dari komputer, jalankan server lokal, misalnya python3 -m http.server.'));$('sub').textContent='Data gagal dimuat'});
 })();
 </script>
 </body>
